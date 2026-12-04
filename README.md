@@ -74,7 +74,8 @@ file, metadata and structured data all use `https://www.modelcharter.com`; Helm7
 permanently redirects the apex host to it. Tool profiles and their focused
 compliance answers are statically generated and revalidated weekly. Each answer
 shows the vendor-backed evidence used for the decision, with unknowns labelled
-unverified rather than filled with assumptions.
+unverified rather than filled with assumptions. BlogPosting author entities link
+to the About page so the credited publishing organization has a crawlable profile.
 
 ## Develop
 

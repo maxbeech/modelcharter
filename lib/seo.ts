@@ -102,7 +102,11 @@ export function articleLd(opts: { title: string; description: string; path: stri
     datePublished: opts.date,
     dateModified: opts.date,
     url: `${SITE.url}${opts.path}`,
-    author: { "@type": "Organization", name: opts.author || SITE.name },
+    author: {
+      "@type": "Organization",
+      name: opts.author || SITE.name,
+      url: `${SITE.url}/about`,
+    },
     publisher: { "@type": "Organization", name: SITE.name },
   };
 }

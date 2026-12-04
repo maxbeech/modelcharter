@@ -30,7 +30,10 @@ ok(ds.measurementTechnique.includes("22"), "datasetLd notes the count");
 
 // Other builders return the right @type.
 eq((softwareAppLd("n", "d", "/"))["@type"], "SoftwareApplication", "softwareAppLd type");
-eq((articleLd({ title: "t", description: "d", path: "/blog/x", date: "2026-06-18" }))["@type"], "BlogPosting", "articleLd type");
+const article = articleLd({ title: "t", description: "d", path: "/blog/x", date: "2026-06-18", author: "ModelCharter Team" });
+eq(article["@type"], "BlogPosting", "articleLd type");
+eq(article.author["@type"], "Organization", "team author is represented as an organization");
+eq(article.author.url, "https://www.modelcharter.com/about", "article author links to the publisher's about page");
 eq((organizationLd())["@type"], "Organization", "organizationLd type");
 
 // websiteLd identifies the site itself (distinct from Organization) for GEO.

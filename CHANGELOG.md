@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04: Blog author attribution
+
+- BlogPosting author organizations now link to the About page, making the visible team byline resolvable in structured data.
+- Regression coverage confirms the team stays represented as an Organization rather than an invented individual.
+
 ## 2026-11-17: Grammarly GDPR answer refresh
 
 Why: the weekly content lifecycle pass flagged `/tools/grammarly/gdpr` (56 impressions, position 9.4) for a substantive refresh.
