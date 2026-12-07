@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07: confirmation links opened in another browser lead to log in
+
+Why: Sentry MODELCHARTER_WEB-8 (`AuthPKCECodeVerifierMissingError` on `GET /auth/confirm`). A PKCE confirmation code can only become a session in the browser that signed up. Supabase has already verified the email by the time it hands out that code, so the account is confirmed even when the exchange fails. The route now sends those cases (missing verifier, bad verifier, used or expired code) to `/login?confirm=signin`, which says the email is confirmed and asks the person to log in, and no longer reports them to Sentry. Unknown failures are still reported.
+
 ## 2026-11-19: sign-up shows a readable message when the auth provider fails
 
 Why: the journey E2E run for "Visit to paying customer" failed at "Account created". The sign-up form showed a red `{}` instead of a message. Sentry MODELCHARTER_WEB-6 (`AuthRetryableFetchError: {}`, status 500, `POST /signup`) shows Supabase answered the sign-up with a server error whose body was empty, and the client reported the literal text `{}`, which `lib/auth.ts` passed straight to the form.
