@@ -6,6 +6,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui";
 import { pageMeta, faqLd, breadcrumbLd, articleLd } from "@/lib/seo";
 
+// Standalone guides worth reading alongside a framework page.
+const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
+  "eu-ai-act": [{ href: "/blog/eu-ai-act-risk-categories-explained", title: "EU AI Act risk categories explained" }],
+  "soc-2": [{ href: "/blog/ai-and-data-protection-case-study", title: "AI and data protection: a GDPR rollout case study" }],
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return FRAMEWORKS.map((f) => ({ slug: f.slug }));
@@ -64,6 +70,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm text-brand-900 ring-1 ring-inset ring-brand-100">
               <strong>How a policy helps:</strong> {f.policyTieIn}
             </div>
+
+            {RELATED_GUIDES[f.slug] && (
+              <>
+                <h2 className="mt-9 font-display text-xl font-semibold text-ink">Related guides</h2>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-ink-soft">
+                  {RELATED_GUIDES[f.slug].map((g) => (
+                    <li key={g.href}><Link href={g.href} className="font-semibold text-brand-700 hover:underline">{g.title}</Link></li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h2 className="mt-9 font-display text-xl font-semibold text-ink">FAQ</h2>
             <dl className="mt-3 space-y-4">
