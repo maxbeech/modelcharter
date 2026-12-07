@@ -9,8 +9,8 @@ eq(safeNext("/\\evil.com"), null, "backslash tricks are refused");
 eq(safeNext(null), null, "missing next is null");
 eq(confirmedPath(null), "/dashboard?joined=sign_up", "default lands on the dashboard flagged as sign_up");
 eq(confirmedPath("//x.com"), "/dashboard?joined=sign_up", "unsafe next falls back");
-eq(publicOrigin(new Headers({ "x-forwarded-host": "www.modelcharter.com", "x-forwarded-proto": "https" }), "https://0.0.0.0:3000"), "https://www.modelcharter.com", "forwarded host wins over the internal origin");
-eq(publicOrigin(new Headers(), "http://localhost:3000"), "http://localhost:3000", "no forwarded host keeps the request origin");
+eq(publicOrigin(new Headers({ "x-forwarded-host": "evil.com" }), "https://0.0.0.0:3000"), "https://www.modelcharter.com", "internal host and forged forwarded host both resolve to the canonical origin");
+eq(publicOrigin(new Headers(), "http://localhost:3000"), "http://localhost:3000", "local dev keeps its own origin");
 eq(confirmUrl(), "https://www.modelcharter.com/auth/confirm", "confirm URL is on the canonical site");
 
 ok(readFileSync("lib/auth.ts", "utf8").includes("emailRedirectTo: confirmUrl()"), "signUp sets emailRedirectTo");

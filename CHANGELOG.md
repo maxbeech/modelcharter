@@ -20,7 +20,7 @@ Why: the weekly content lifecycle pass flagged `/tools/grammarly/gdpr` (56 impre
 ## 2026-11-13: signup confirmation and HIPAA AI Kit go-live
 
 - **Confirmation link.** New `/auth/confirm` route exchanges the emailed code for a session and sends the user to the dashboard. `signUp` points at it, and `proxy.ts` forwards a stray `?code=` from the homepage. A failed or expired link lands on `/login?confirm=failed` with a plain explanation.
-- **Redirects.** Behind the Helm7 proxy the route and the homepage fallback redirected to the internal host (`0.0.0.0:3000`). They now use the forwarded host (`publicOrigin`).
+- **Redirects.** Behind the Helm7 proxy the route and the homepage fallback redirected to the internal host (`0.0.0.0:3000`). They now use the canonical site origin (`publicOrigin`), never forwarded headers.
 - **Login.** An unconfirmed account now sees "Confirm your email first" instead of "not recognised".
 - **Kit billing live.** Production Stripe price, webhook endpoint and Helm7 env are set (see `docs/monetisation_plan.md`). Real signup baseline recorded as zero.
 

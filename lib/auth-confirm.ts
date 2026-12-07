@@ -17,13 +17,20 @@ export function confirmedPath(next: string | null | undefined): string {
   return safeNext(next) ?? afterAuthPath("sign_up", null);
 }
 
+const SITE_ORIGIN = new URL(SITE.url).origin;
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
 /**
- * Public origin for redirects. Behind the Helm7 proxy `request.url` carries the
- * container's internal host (0.0.0.0:3000), so prefer the forwarded headers.
+ * Origin used for redirects. Behind the Helm7 proxy `request.url` carries the
+ * container's internal host (0.0.0.0:3000), so it is never trusted. Forwarded
+ * headers are not trusted either: only the canonical site origin is returned,
+ * except for a local dev server, which keeps its own origin.
  */
-export function publicOrigin(headers: Headers, fallback: string): string {
-  const host = headers.get("x-forwarded-host")?.split(",")[0].trim();
-  if (!host) return fallback;
-  const proto = headers.get("x-forwarded-proto")?.split(",")[0].trim() || "https";
-  return `${proto}://${host}`;
+export function publicOrigin(_headers: Headers, requestOrigin: string): string {
+  try {
+    if (LOCAL_HOSTS.has(new URL(requestOrigin).hostname)) return requestOrigin;
+  } catch {
+    // fall through to the canonical origin
+  }
+  return SITE_ORIGIN;
 }
