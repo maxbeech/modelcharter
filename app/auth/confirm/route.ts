@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { confirmedPath } from "@/lib/auth-confirm";
+import { confirmedPath, publicOrigin } from "@/lib/auth-confirm";
 import { captureServerError } from "@/lib/observability";
 
 // Landing point for the confirmation email. Exchanges the link's code for a
@@ -11,7 +11,8 @@ import { captureServerError } from "@/lib/observability";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams, origin: internalOrigin } = new URL(request.url);
+  const origin = publicOrigin(request.headers, internalOrigin);
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   // Only signup-style confirmations are accepted. Recovery and magic links
