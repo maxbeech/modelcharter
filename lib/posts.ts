@@ -3092,6 +3092,53 @@ export const POSTS: Post[] = [
       { q: "Can staff paste de-identified notes into ChatGPT?", a: "Only if the notes are truly de-identified under HIPAA. Removing a name is not enough, because dates, places and record numbers can identify someone too. The safer rule for a small practice is to keep anything from a patient record out of accounts without a BAA." },
     ],
   },
+  {
+    slug: "github-copilot-trust-center-guide",
+    title: "GitHub Copilot Trust Center: What It Proves and What It Does Not",
+    date: "2026-12-08",
+    description: "What the GitHub Copilot Trust Center answers for a business: training on company code, prompt retention, SOC 2 and ISO 27001, and the gaps to confirm before approval.",
+    keyword: "github copilot trust center",
+    supportingKeywords: ["GitHub Copilot privacy", "GitHub Copilot data", "GitHub Copilot Business data", "GitHub Copilot SOC 2", "GitHub Copilot DPA", "GitHub Copilot retention", "Copilot Enterprise training"],
+    category: "Academy",
+    author: "ModelCharter Team",
+    tldr: [
+      "The GitHub Copilot Trust Center is the place to verify training, retention and certification claims, but the answer depends on the plan a person uses.",
+      "GitHub says Copilot Business and Enterprise prompts and suggestions are not used to train its models; individual Free, Pro and Pro+ accounts can be used unless the user opts out.",
+      "Retention outside the editor is described differently by different sources, so record it as an open point rather than a settled fact.",
+      "Our directory lists SOC 2, ISO 27001, a GDPR DPA and SSO as recorded, and leaves ISO 42001, a HIPAA BAA and an EU data region unverified.",
+    ],
+    body: [
+      { p: "The GitHub Copilot Trust Center is GitHub’s public page for the security, privacy and compliance material behind Copilot. It is where a team should check whether company code and prompts are used to train models, how long they are kept, and which audit reports and certifications cover the product. The short answer is that GitHub says Copilot Business and Copilot Enterprise data is not used to train its models, while individual Free, Pro and Pro+ accounts can have prompts and snippets used for improvement unless the user opts out. The answer depends on the plan, so verify it before anyone signs up." },
+      { h: "What the trust centre gathers", p: "The [GitHub Copilot Trust Center](https://resources.github.com/copilot-trust-center) collects the documents an approver usually asks for: compliance reports, certification scope, the data-processing terms, the privacy statement and the list of subprocessors. It is a starting point rather than a contract. The terms that bind GitHub to a customer sit in the agreements a business signs, and the page points to them. Read the trust centre as the place where claims are listed and sourced, then check each claim against the document that governs the account you are buying." },
+      { h: "Training: the answer changes with the plan", p: "This is the question most people actually have. GitHub’s published position is that Copilot Business and Copilot Enterprise prompts and suggestions are not used to train its models, including when third-party models are involved. On individual plans the position is different. Prompts and code snippets may be used to improve models unless the user turns that off in Copilot settings. A developer on a personal Free account who pastes a client’s proprietary code is on a different footing from a colleague using a company seat, even though both use the same editor extension. That distinction is the most useful line in an approval rule, and it is the one most often missed." },
+      { h: "Retention: where the sources disagree", p: "Retention is harder to settle from one page. In the editor, the published position is that business prompts and suggestions are not retained beyond the request, while user engagement data is kept for around two years. Outside the editor, sources disagree. A [Microsoft Learn module](https://learn.microsoft.com/en-gb/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data) says Copilot Chat used outside the code editor typically retains prompts, suggestions and context for 28 days, while GitHub’s own learning material describes retaining prompts and responses to keep conversation history for the CLI, mobile and chat on GitHub.com. We would not smooth that over. Record it in your register as a point to confirm against the current trust centre and privacy statement, and ask GitHub for a written answer if the use involves regulated data." },
+      { h: "A worked check from our directory", p: "We record the same vendor fields for every tool in the [AI Tool Risk Directory](/tools/github-copilot). For GitHub Copilot the entry says training on business data is ‘no’, training on personal data is ‘opt-out’, and a training opt-out is available. SOC 2 and ISO 27001 are recorded as ‘yes’, a GDPR DPA is ‘yes’, and SSO/SAML is ‘yes’. Three fields are unverified: ISO 42001, a HIPAA BAA and an EU data region. ‘Unverified’ does not mean GitHub lacks them. It means our reviewed sources do not substantiate the claim, so the field stays blank until someone confirms it. For a practice that handles patient information, that blank is the decision point: do not put identifiable clinical material into Copilot until the BAA question is answered in writing." },
+      { h: "What the trust centre does not settle", p: "Three things are left for the approver. First, certification scope: a report or certificate names the services it covers and the period it describes, so confirm that the plan being bought falls inside that scope. GitHub’s [SOC 2 and ISO 27001 changelog](https://github.blog/changelog/2024-06-03-github-copilot-compliance-soc-2-type-1-report-and-iso-iec-270012013-certification-scope/) is an example of scope being extended over time, which is why a date matters. Second, the HIPAA question and any requirement for EU-only processing, neither of which our directory treats as verified. Third, the age of the evidence. A trust page snapshot can lag a policy change, and GitHub’s [March 2026 privacy statement update](https://github.blog/changelog/2026-03-25-updates-to-our-privacy-statement-and-terms-of-service-how-we-use-your-data/) is a reason to check current wording rather than an older screenshot." },
+      { h: "A rule a developer team can follow", p: "Write the rule so an engineer can apply it without reading a contract. Company code goes into Copilot only on a Business or Enterprise seat that the company administers. Personal accounts are not used for company code, and the approved-tools list says so. Anyone who wants to use Copilot for regulated or client material checks with the policy owner first. This is the same pattern as the wider [vendor vetting process](/blog/how-to-vet-an-ai-tool-before-rollout): name the plan, name the data, and name the person who signs off." },
+      { h: "Where this fits in your register", p: "Add the tool to the register with the plan that is approved, not just the vendor name, because the risk changes with the seat. Keep the trust-centre link and the date you checked it. A [vendor risk assessment](/blog/ai-vendor-risk-assessment) can then record the open questions against the tool. The [Copilot data privacy guide](/blog/copilot-data-privacy-guide) covers Microsoft 365 Copilot, which is a separate product with its own terms, so do not treat the two as one approval. If you are still finding out what developers already use, start with [shadow AI tools at work](/blog/shadow-ai-tools-at-work)." },
+      { h: "Checking the answer again", p: "Check the trust centre when you renew, when you change plan, and when GitHub publishes a privacy statement update. Store the page or PDF you relied on, with its date. A record that says what you checked and when is worth more than a confident sentence that cannot be traced back to a source." },
+    ],
+    table: {
+      caption: "What to check in the GitHub Copilot Trust Center",
+      headers: ["Question", "Business or Enterprise", "Individual plan"],
+      rows: [
+        ["Is company code used for training?", "No, according to GitHub’s published position", "May be used unless the user opts out"],
+        ["How long are prompts kept?", "Not retained in the editor; outside it, sources disagree", "Code-completion prompts kept about 28 days, per our directory record"],
+        ["Which audit reports cover it?", "SOC 2 and ISO 27001 recorded; confirm the scope for your plan", "Confirm scope before using it for company data"],
+        ["Is a HIPAA BAA available?", "Unverified in our directory; ask GitHub in writing", "Do not use for regulated data without written confirmation"],
+      ],
+    },
+    quote: {
+      text: "A trust page tells you what a vendor says. The approval decision needs the plan, the data and a named owner.",
+      attribution: "ModelCharter's compliance team",
+    },
+    faqs: [
+      { q: "Does GitHub use Copilot Business code to train its models?", a: "GitHub says it does not use Copilot Business or Copilot Enterprise prompts and suggestions to train its models. Individual Free, Pro and Pro+ accounts are different, and can be used for model improvement unless the user opts out in settings." },
+      { q: "Is the GitHub Copilot Trust Center enough to approve the tool?", a: "It is enough to start. It lists the reports, the terms and the privacy statement, but it does not replace reading the agreement that governs your account or checking the certification scope for the plan you buy." },
+      { q: "Does GitHub Copilot offer a HIPAA BAA?", a: "Our directory has no verified BAA entry for GitHub Copilot, so the field stays unverified. Ask GitHub in writing before putting any protected health information into the tool." },
+      { q: "Can a developer use a personal Copilot account for company code?", a: "Not under a sensible policy. Personal accounts may have prompts and snippets used for improvement unless the user opts out, so company code belongs on a company-administered Business or Enterprise seat." },
+    ],
+  },
 ];
 
 // This campaign list is deliberately explicit: it drives QA without relying on
