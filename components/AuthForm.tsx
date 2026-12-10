@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import type { AuthState } from "@/app/auth-actions";
 import { analyticsEvents, guardJourneyRequest, identifyJourney, trackEvent, trackFailure } from "@/lib/analytics-events";
 
@@ -24,6 +24,9 @@ export function AuthForm({
     [action, failed],
   );
   const [state, formAction, pending] = useActionState(guarded, {});
+  // Kept in state so a failed attempt does not wipe the email (React resets
+  // uncontrolled fields after a form action).
+  const [email, setEmail] = useState("");
 
   // A successful sign-in or sign-up redirects to the dashboard, which sends
   // `login` / `sign_up` there. The results that stay on this page are the
@@ -44,6 +47,7 @@ export function AuthForm({
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">Work email</label>
         <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@company.com"
+          value={email} onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-sm focus:border-brand-500 focus:outline-none" />
       </div>
       <div>

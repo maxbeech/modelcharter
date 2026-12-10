@@ -1,0 +1,203 @@
+{
+ "source": "https://assets.dropbox.com/documents/en/legal/dfb-data-processing-agreement.pdf",
+ "vendor": "Dropbox",
+ "reviewedOn": "2026-12-10",
+ "model": "claude-opus-5-5",
+ "pageCount": 4,
+ "unverifiedCount": 0,
+ "review": {
+  "kind": "dpa",
+  "title": "Data Processing Agreement",
+  "vendor_name": "Dropbox",
+  "customer_name": null,
+  "summary": "This is Dropbox's standard Data Processing Agreement, posted August 23, 2024, which adds GDPR-style data protection terms to the Dropbox Services Agreement. The thing most worth knowing is that Dropbox only commits to delete your stored data if an administrator asks before the agreement ends, and most of its help, breach notice and audit promises are limited to commercially reasonable efforts.",
+  "terms": {
+   "effective_date": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "initial_term_months": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "end_date": {
+    "value": null,
+    "quote": "This DPA will terminate automatically upon expiration or termination of the Agreement.",
+    "page": 3,
+    "verified": true
+   },
+   "auto_renews": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "renewal_term_months": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "notice": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "fees": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "price_increase": {
+    "value": null,
+    "quote": null,
+    "page": null
+   },
+   "governing_law": {
+    "value": null,
+    "quote": null,
+    "page": null
+   }
+  },
+  "checks": [
+   {
+    "id": "dpa_details",
+    "status": "present",
+    "note": "Exhibit A lists the subject matter, duration, purpose, types of personal data and the people the data is about.",
+    "quote": "Subject Matter of the Personal Data Processing: The provision of the Services by Dropbox to Customer.",
+    "page": 4,
+    "verified": true
+   },
+   {
+    "id": "dpa_instructions",
+    "status": "present",
+    "note": "Dropbox processes your data on your instructions, set by the Agreement and this DPA, and will tell you if the law stops it following them.",
+    "quote": "The Agreement and this DPA constitute Customer\u2019s instructions to Dropbox to Process Customer Data.",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "id": "dpa_confidentiality",
+    "status": "present",
+    "note": "Dropbox staff with access to your data must be bound by confidentiality.",
+    "quote": "Any Dropbox personnel who have access to Customer Data will be bound by appropriate confidentiality obligations.",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "id": "dpa_security",
+    "status": "weak",
+    "note": "The security measures are not described in this DPA but only referred to in the main Agreement, so you need that document to know what is promised.",
+    "quote": "Dropbox will implement the technical and organizational measures set forth in the Agreement for the applicable Services.",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "id": "dpa_subprocessors",
+    "status": "weak",
+    "note": "You give general consent to subprocessors and can object within sixty days, but if you do not subscribe to notices the clock starts when Dropbox publishes the change, and subprocessors only need substantially similar obligations.",
+    "quote": "Dropbox will ensure that the Sub-processor is subject to substantially similar data protection obligations as those set forth in this DPA",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "id": "dpa_data_subject_rights",
+    "status": "weak",
+    "note": "Dropbox redirects requests to you and only offers the tools already built into the service to help you answer them.",
+    "quote": "Dropbox will provide Customer with information or tools that are reasonably designed to enable Customer to fulfill its obligations to respond to these requests through the functionality of the Services",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "id": "dpa_assist_obligations",
+    "status": "weak",
+    "note": "Help with security, impact assessments and regulator consultation is mostly limited to audit reports and best-efforts answers to written questions.",
+    "quote": "Dropbox will use commercially reasonable efforts to respond to written questions by Customer regarding the materials.",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "id": "dpa_delete_return",
+    "status": "weak",
+    "note": "Dropbox deletes stored data only if an administrator asks before termination, gives no option to have it returned, and may keep some account data as its own.",
+    "quote": "Dropbox will delete Stored Data in Customer\u2019s account in a commercially reasonable period of time following receipt of an Administrator\u2019s request to do so prior to such termination.",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "id": "dpa_audits",
+    "status": "weak",
+    "note": "You get audit reports and answers to questions, but an on-site visit is only to discuss answers, may cost you fees, and Dropbox can limit its scope.",
+    "quote": "to visit Dropbox\u2019s premises and discuss Dropbox\u2019s responses with Dropbox personnel.",
+    "page": 2,
+    "verified": true
+   }
+  ],
+  "flags": [
+   {
+    "severity": "high",
+    "title": "Data is not deleted unless you ask before the end",
+    "detail": "Deletion only follows an administrator's request made before termination, with no fixed timeframe, so data could stay with Dropbox if nobody asks in time.",
+    "quote": "Dropbox will delete Stored Data in Customer\u2019s account in a commercially reasonable period of time following receipt of an Administrator\u2019s request to do so prior to such termination.",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "severity": "medium",
+    "title": "Breach notice deadline is only a best effort",
+    "detail": "The 72 hour notice is a commercially reasonable efforts promise counted from when Dropbox confirms the incident, not a firm deadline.",
+    "quote": "Dropbox will use commercially reasonable efforts to provide this notice within 72 hours of confirming the existence of a Security Incident.",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "severity": "medium",
+    "title": "Dropbox can hold back breach details",
+    "detail": "Dropbox may limit or withhold breach disclosures to protect its security or an investigation, which could leave you short of facts you need for your own notices.",
+    "quote": "Dropbox may limit the scope of, or refrain from delivering, any disclosures to the extent reasonably necessary to avoid compromising the integrity of Dropbox's security",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "severity": "medium",
+    "title": "Narrow definition of a security incident",
+    "detail": "Only incidents caused by a failure of Dropbox's own security measures count, and anything Dropbox attributes to you or your users is excluded.",
+    "quote": "caused by failure of Dropbox's Security Measures and excluding any unauthorized disclosure or access that is caused by Customer or its End Users",
+    "page": 1,
+    "verified": true
+   },
+   {
+    "severity": "medium",
+    "title": "Dropbox keeps some account data as its own",
+    "detail": "Dropbox treats certain account data as its own and may retain it after the service ends.",
+    "quote": "Dropbox may be a controller with respect to certain Account Data, and may retain this data in accordance with applicable privacy laws",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "severity": "medium",
+    "title": "Audits are limited and may cost extra",
+    "detail": "Dropbox can charge fees for answering audit questions or hosting a visit, and can object to your chosen inspector or limit the inspection.",
+    "quote": "Dropbox reserves the right to: (a) charge a separate fee for its reasonable costs associated with performing any of its obligations in Section 8.2 or 8.3",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "severity": "low",
+    "title": "Subprocessor objection window can start without you knowing",
+    "detail": "If you have not subscribed to subprocessor notices, your sixty days to object start when Dropbox publishes the change, and your main remedy is ending the Agreement.",
+    "quote": "within sixty days of receiving notice of a change from Dropbox or, if Customer has not subscribed to receive this notice, within sixty days of Dropbox publishing the change.",
+    "page": 2,
+    "verified": true
+   },
+   {
+    "severity": "low",
+    "title": "Beta features may have weaker protection",
+    "detail": "Beta services may not be covered by audit reports or have the same privacy and security measures as the regular service.",
+    "quote": "Beta Services may not be included in Audit Reports and may not have the same privacy and security measures as other Services.",
+    "page": 2,
+    "verified": true
+   }
+  ]
+ }
+}

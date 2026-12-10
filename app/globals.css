@@ -102,9 +102,15 @@ body {
 }
 .rise-in { animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* Indeterminate progress bar sweep (agreement review in progress). */
+@keyframes mc-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
 /* Honour reduced-motion: stop the ambient animations. */
 @media (prefers-reduced-motion: reduce) {
-  .signal-pulse, .rise-in { animation: none !important; }
+  .signal-pulse, .rise-in, [class*='mc-progress'] { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
 

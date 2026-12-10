@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10: vendor files, the agreement checker and Pro
+
+Why: almost nobody converted from the HIPAA kit, and the traffic that arrives is checking a vendor's terms. Vendor files turn that check into an ongoing job. The plan and reasoning are in `docs/vendor_file_plan.md`.
+
+- **Agreement review engine** (`lib/review/`). Reads a PDF or pasted text, asks the model for a structured review, checks every quote against the document and marks any it cannot find, and works out renewal and notice dates in code. Checklists for BAAs (45 CFR 164.504(e)), DPAs (GDPR Article 28) and commercial terms live in one file that drives the prompt, the report and the guides.
+- **Model provider** (`lib/ai/llm.ts`). The Claude API when `ANTHROPIC_API_KEY` is set, otherwise OpenRouter. Chosen by configuration, never as a runtime fallback. A failed review refunds the allowance.
+- **Public pages.** `/agreement-checker` (free, 3 a day per visitor), `/business-associate-agreement` and `/data-processing-agreement` guides with the checker built in, and `/vendor-files`, which shows a real review of Dropbox's published DPA. All revalidate weekly and are in the sitemap and `llms.txt`. The homepage, footer and pricing page link to them.
+- **Vendor workspace.** `/dashboard/vendors` lists vendors with a "Coming up" timeline. Each vendor page holds its documents, the review, editable dates and the original file. The dashboard shows the next 60 days.
+- **Reminders.** New Helm7 cron `vendor-reminders` calls `/api/cron/vendor-reminders` daily. Emails need OpenHelm Mail configured; until then the cron records reminders and says mail is off.
+- **Pro plan.** $39 a month for unlimited vendors and up to 200 reviews a month, with the kit's features included. Live Stripe price set on Helm7; the billing page shows Pro and the kit.
+- **Database.** Migration `20261210120000_vendor_files.sql` (applied): `vendors`, `vendor_documents`, `vendor_reminders`, `review_requests`, the private `vendor-docs` bucket. Members cannot insert vendors or documents directly or rewrite a review, so plan limits hold.
+- **Tests.** `test/review.test.mts` (dates, quote checking, output validation, reminders, formatting), `test/llm.test.mts` (provider choice, error mapping, PDF input) and `test/sql/vendor-files.test.sql` (RLS), all in `npm test`.
 
 ## 2026-12-10
 

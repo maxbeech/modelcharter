@@ -9,7 +9,7 @@ import { analyticsEvents, beginCheckoutParams, trackEvent } from "@/lib/analytic
  * long enough for the sign_up event to leave. The button is there in case the
  * redirect is blocked or they would rather click.
  */
-export function ContinueToCheckout({ plan, name, price }: { plan: string; name: string; price: number }) {
+export function ContinueToCheckout({ plan, name, price, cadence = "once" }: { plan: string; name: string; price: number; cadence?: string }) {
   const started = useRef(false);
   const href = `/api/stripe/checkout?plan=${encodeURIComponent(plan)}`;
 
@@ -27,7 +27,7 @@ export function ContinueToCheckout({ plan, name, price }: { plan: string; name: 
         <span className="h-4 w-4 flex-none animate-spin rounded-full border-2 border-brand-300 border-t-brand-700" aria-hidden />
         <p className="text-sm text-ink">
           <span className="font-semibold">Taking you to secure checkout.</span>{" "}
-          <span className="text-ink-soft">{name}, ${price} once.</span>
+          <span className="text-ink-soft">{name}, ${price} {cadence}.</span>
         </p>
       </div>
       <a href={href} className="rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-800">Continue</a>

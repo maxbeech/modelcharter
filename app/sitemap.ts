@@ -7,6 +7,7 @@ import { QUESTION_SLUGS, getQuestion, isQuestionPageIndexable } from "@/lib/regi
 import { HUBS, USE_CASES } from "@/lib/registry-frameworks";
 import { popularComparePairs } from "@/lib/compare";
 import { GLOSSARY } from "@/lib/glossary";
+import { GUIDES } from "@/lib/review/guides";
 
 // A rechecked HIPAA BAA fact dates its own pages, so crawlers see the refresh.
 const baaDate = (slug: string) => { const d = TOOLS.find((t) => t.slug === slug)?.baaVerified; return d ? new Date(d) : undefined; };
@@ -15,7 +16,7 @@ const latestBaa = TOOLS.map((t) => t.baaVerified).filter((d): d is string => !!d
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
   const last = new Date(SITE.updated);
-  const statics = ["/", "/ai-usage-policy-generator", "/hipaa-ai-kit", "/ai-vendor-risk-assessment", "/tools", "/compliance", "/compare", "/glossary", "/frameworks", "/pricing", "/blog", "/about", "/contact", "/privacy", "/terms", "/security"];
+  const statics = ["/", "/vendor-files", "/agreement-checker", ...GUIDES.map((g) => `/${g.slug}`), "/ai-usage-policy-generator", "/hipaa-ai-kit", "/ai-vendor-risk-assessment", "/tools", "/compliance", "/compare", "/glossary", "/frameworks", "/pricing", "/blog", "/about", "/contact", "/privacy", "/terms", "/security"];
   return [
     ...statics.map((p) => ({ url: u(p), lastModified: last, changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.8 })),
     ...TOOLS.map((t) => ({ url: u(`/tools/${t.slug}`), lastModified: last, changeFrequency: "monthly" as const, priority: 0.7 })),

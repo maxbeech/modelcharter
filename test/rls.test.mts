@@ -32,6 +32,12 @@ if (!args) {
     } catch (e) {
       ok(false, `billing-lock checks: ${(e as { stderr?: string }).stderr ?? e}`);
     }
+    try {
+      const out = psql(["-d", db, "-f", "test/sql/vendor-files.test.sql"]);
+      ok(out.includes("vendor-files: all checks passed"), "vendor-files checks report success");
+    } catch (e) {
+      ok(false, `vendor-files checks: ${(e as { stderr?: string }).stderr ?? e}`);
+    }
   } finally {
     psql(["-c", `drop database ${db}`]);
   }

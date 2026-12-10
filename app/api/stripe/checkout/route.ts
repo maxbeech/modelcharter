@@ -3,7 +3,7 @@ import { getStripe, priceForPlan, SELLABLE_PLANS } from "@/lib/stripe";
 import { getSession } from "@/lib/auth";
 import { ensureOrg } from "@/lib/workspace";
 import { captureServerError, captureServerMessage } from "@/lib/observability";
-import { SITE, KIT, isPaidPlan } from "@/lib/site";
+import { SITE, KIT, PRO, isPaidPlan, isProPlan, isSubscriptionPlan } from "@/lib/site";
 
 // A checkout that cannot start sends the user to /pricing with a short reason,
 // where the page reports `checkout_failed` to analytics. `reason` is a code, never free text.
@@ -39,22 +39,29 @@ async function startCheckout(plan: string) {
 
   const org = await ensureOrg();
   if (!org) return NextResponse.redirect(`${SITE.url}/login`, { status: 303 });
-  // Already has access: nothing to buy, so don't take their money twice.
-  if (isPaidPlan(org.plan)) return NextResponse.redirect(`${SITE.url}/dashboard/billing?already=1`, { status: 303 });
+  // Already has access: nothing to buy, so don't take their money twice. Pro
+  // includes the kit, so a Pro org is never sold the kit either.
+  const alreadyHas = plan === PRO.id ? isProPlan(org.plan) : isPaidPlan(org.plan);
+  if (alreadyHas) return NextResponse.redirect(`${SITE.url}/dashboard/billing?already=1`, { status: 303 });
 
+  const subscription = isSubscriptionPlan(plan);
+  const metadata = { org_id: org.id, plan };
   let url: string | null;
   try {
     const session = await stripe.checkout.sessions.create({
-      mode: "payment",
+      mode: subscription ? "subscription" : "payment",
       line_items: [{ price, quantity: 1 }],
-      customer_email: user.email,
-      customer_creation: "always",
+      // An org that bought the kit already has a Stripe customer; reuse it so
+      // the billing portal shows one history.
+      ...(org.stripe_customer_id ? { customer: org.stripe_customer_id } : { customer_email: user.email }),
+      ...(subscription
+        ? { subscription_data: { metadata } }
+        : { payment_intent_data: { metadata }, ...(org.stripe_customer_id ? {} : { customer_creation: "always" as const }) }),
       client_reference_id: org.id,
-      metadata: { org_id: org.id, plan },
-      payment_intent_data: { metadata: { org_id: org.id, plan } },
+      metadata,
       success_url: `${SITE.url}/dashboard?upgraded=1&session_id={CHECKOUT_SESSION_ID}`,
-      // The marker lets the kit page report the abandonment as `checkout_cancelled`.
-      cancel_url: `${SITE.url}${KIT.href}?checkout=cancelled`,
+      // The marker lets the page report the abandonment as `checkout_cancelled`.
+      cancel_url: `${SITE.url}${subscription ? PRO.href : KIT.href}?checkout=cancelled`,
     }, { idempotencyKey: `checkout:${org.id}:${plan}:${new Date().toISOString().slice(0, 13)}` });
     url = session.url;
   } catch (error) {

@@ -64,6 +64,18 @@ serif over Inter. Shared primitives live in `components/ui.tsx`,
 illustrations are in `components/console.tsx`, `components/mockups.tsx` and
 `components/marketing.tsx`.
 
+## Vendor files and agreement reviews
+
+`lib/review/` reads an agreement (PDF via `unpdf`, or pasted text), asks the model
+for a structured review (`lib/review/schema.ts`), verifies every quote against the
+text (`verify.ts`) and computes deadlines in code (`deadlines.ts`). Checklists in
+`checklists.ts` are the single source for the prompt, the report UI and the guide
+pages. The model client is `lib/ai/llm.ts`: the Claude API when `ANTHROPIC_API_KEY`
+is set, otherwise `OPENROUTER_API_KEY`; force one with `MODELCHARTER_AI_PROVIDER`.
+Limits live in `LIMITS` (`lib/site.ts`). The daily cron `/api/cron/vendor-reminders`
+emails reminders through OpenHelm Mail when `OPENHELM_API_KEY` and
+`OPENHELM_MAIL_INBOX_ID` are set. Plan: `docs/vendor_file_plan.md`.
+
 ## Data
 
 The AI Tool Risk Directory is `data/ai-tools.json`, with facts compiled from each

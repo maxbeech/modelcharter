@@ -2,10 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getStripe } from "@/lib/stripe";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import type Stripe from "stripe";
-import { checkoutSessionIsFunded, planForSubscription } from "@/lib/stripe-events";
+import { checkoutSessionIsFunded, planForSubscription, subscriptionPlanId } from "@/lib/stripe-events";
 import { captureServerError } from "@/lib/observability";
 import { guardStripeEvent } from "../../../../lib/gate";
-import { chargeRevokesKit, grantKit, isOwnKitSession, ownKitSessionForPaymentIntent, revokeKit } from "@/lib/billing/kit";
+import { chargeRevokesKit, grantKit, isOwnKitSession, ownKitSessionForPaymentIntent, ownsKit, revokeKit } from "@/lib/billing/kit";
 import { KIT } from "@/lib/site";
 
 // Stripe webhook: updates the org's plan. Verifies the signature and writes with
@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
     const orgId = s.client_reference_id ?? s.metadata?.org_id;
     if (orgId && s.mode === "subscription" && checkoutSessionIsFunded(s)) {
       const { error } = await admin.from("orgs").update({
-        plan: s.metadata?.plan === "business" ? "business" : "team",
+        plan: subscriptionPlanId(s.metadata?.plan),
         stripe_customer_id: s.customer ?? null,
         stripe_subscription_id: s.subscription ?? null,
       }).eq("id", orgId);
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
     const orgId = sub.metadata?.org_id;
     if (orgId) {
       const { error } = await admin.from("orgs").update({
-        plan: event.type === "customer.subscription.deleted" ? "free" : planForSubscription(sub.status, sub.metadata?.plan),
+        plan: planForSubscription(event.type === "customer.subscription.deleted" ? "canceled" : sub.status, sub.metadata?.plan, await ownsKit(admin, orgId)),
         stripe_customer_id: typeof sub.customer === "string" ? sub.customer : null,
         stripe_subscription_id: event.type === "customer.subscription.deleted" ? null : sub.id,
       }).eq("id", orgId);

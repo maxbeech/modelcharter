@@ -66,8 +66,10 @@ eq(afterAuthPath("login", ""), "/dashboard?joined=login", "a plain login just la
 eq(afterAuthPath(null, null), "/dashboard", "no params, no query string");
 
 // -- plans: only what exists is sold ------------------------------------------------
-eq(SELLABLE_PLANS, ["hipaa_kit"], "only the kit is on sale");
-eq(PLANS.map((p) => p.id), ["free", "hipaa_kit"], "pricing lists Free and the kit");
+eq(SELLABLE_PLANS, ["hipaa_kit", "pro"], "the kit and Pro are on sale");
+eq(PLANS.map((p) => p.id), ["free", "pro", "hipaa_kit"], "pricing lists Free, Pro and the kit");
+eq(buyIntent("pro"), "pro", "Pro is a buy intent");
+eq(afterAuthPath("sign_up", "pro"), "/dashboard?joined=sign_up&buy=pro", "signup from a Pro button continues to checkout");
 eq(KIT.price, PLAN_PRICES.hipaa_kit, "the kit price has one source");
 ok(isPaidPlan("hipaa_kit") && isPaidPlan("team") && isPaidPlan("business"), "kit and legacy plans unlock paid features");
 eq(planLabel("hipaa_kit"), "HIPAA AI Kit", "plan label for the header pill");

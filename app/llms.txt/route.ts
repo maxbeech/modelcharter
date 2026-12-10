@@ -1,4 +1,5 @@
-import { SITE, PLANS, KIT } from "@/lib/site";
+import { SITE, PLANS, KIT, PRO } from "@/lib/site";
+import { GUIDES } from "@/lib/review/guides";
 import { TOOLS } from "@/lib/ai-tools";
 import { scoreTool } from "@/lib/risk";
 import { FRAMEWORKS } from "@/lib/frameworks";
@@ -15,6 +16,11 @@ export function GET() {
   lines.push(`# ${SITE.name}: ${SITE.tagline}`, "");
   lines.push(`> ${SITE.shortDescription}`, "");
   lines.push(`Site: ${SITE.url}`, `Updated: ${SITE.updated}`, "");
+  lines.push("## Vendor files and the agreement checker");
+  lines.push(`- Agreement checker: ${SITE.url}/agreement-checker: upload a vendor contract, BAA or DPA and get the renewal date, last day to cancel and missing clauses, each quoted with its page (free, no signup, nothing stored).`);
+  lines.push(`- Vendor files: ${SITE.url}/vendor-files: one record per vendor with its agreements reviewed and an email before each notice deadline. ${PRO.name} is $${PRO.price}/month.`);
+  for (const g of GUIDES) lines.push(`- ${g.checklist.name} checklist (${g.checklist.basis}, ${g.checklist.items.length} requirements): ${SITE.url}/${g.slug}`);
+  lines.push("");
   lines.push("## Free tools");
   lines.push(`- AI Usage Policy Generator: ${SITE.url}/ai-usage-policy-generator: generate a tailored AI usage policy (free, no signup).`);
   lines.push(`- AI Tool Risk Directory: ${SITE.url}/tools: how ${TOOLS.length} AI tools handle your data, sourced from vendor policies.`);

@@ -31,6 +31,12 @@ export const analyticsEvents = {
   checkoutCancelled: "checkout_cancelled",
   purchase: "purchase",
   purchaseConfirmationFailed: "purchase_confirmation_failed",
+  agreementChecked: "agreement_checked",
+  agreementCheckFailed: "agreement_check_failed",
+  vendorCreated: "vendor_created",
+  vendorCreateFailed: "vendor_create_failed",
+  documentReviewed: "document_reviewed",
+  documentReviewFailed: "document_review_failed",
 } as const;
 
 export type AnalyticsEventName = (typeof analyticsEvents)[keyof typeof analyticsEvents];

@@ -12,7 +12,8 @@ eq(isPaidPlan(undefined), false, "undefined is not paid");
 eq(isPaidPlan("enterprise-typo"), false, "unknown plan is not paid");
 
 // Plans are coherent.
-ok(PLANS.length === 2, "two listed plans: Free and the kit");
+ok(PLANS.length === 3, "three listed plans: Free, Pro and the kit");
+eq(isPaidPlan("pro"), true, "Pro is paid and includes the kit features");
 ok(PLANS[0].id === "free" && PLANS[0].price === 0, "free plan is $0");
 for (const p of PLANS) { ok(p.features.length > 0, `${p.id} has features`); ok(!!p.href, `${p.id} has CTA href`); }
 ok(NAV.every((n) => n.href.startsWith("/")), "nav links are internal paths");

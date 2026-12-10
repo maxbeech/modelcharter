@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { KIT, SELLABLE_PLANS } from "./site";
+import { KIT, PRO, SELLABLE_PLANS } from "./site";
 
 export { SELLABLE_PLANS };
 
@@ -18,6 +18,7 @@ export function isStripeConfigured(): boolean {
 
 export function priceForPlan(plan: string): string | undefined {
   if (plan === KIT.id) return process.env.NEXT_PUBLIC_STRIPE_PRICE_HIPAA_KIT;
+  if (plan === PRO.id) return process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO;
   if (plan === "team") return process.env.NEXT_PUBLIC_STRIPE_PRICE_TEAM;
   if (plan === "business") return process.env.NEXT_PUBLIC_STRIPE_PRICE_BUSINESS;
   return undefined;

@@ -7,7 +7,7 @@ export const SITE = {
   url: "https://www.modelcharter.com",
   tagline: "Charter your AI at work",
   shortDescription:
-    "ModelCharter helps small healthcare practices use AI safely. See which AI tools will sign a BAA, write an AI policy that protects patient data, and check your staff have read the rules.",
+    "ModelCharter keeps a file on every vendor you use: what you signed, what they do with your data, and when you need to act. Free BAA and DPA checker, AI tool facts and an AI policy generator.",
   description:
     "ModelCharter is AI governance for small healthcare practices and teams without a compliance department. Write a HIPAA-ready AI usage policy with the free generator, check whether 60+ popular AI tools offer a BAA, train on your data or hold SOC 2, keep a register of approved tools, and collect staff sign-off with the HIPAA AI Kit.",
   email: "hello@mail.modelcharter.com",
@@ -20,13 +20,15 @@ export const SITE = {
   primaryKeyword: "ai governance",
 };
 
-// Every value orgs.plan can hold. "hipaa_kit" is the one-off HIPAA AI Kit;
-// "team" and "business" are legacy subscriptions, no longer sold but still
-// honoured for anyone who subscribed before 2026-10-20.
-export type PlanId = "free" | "hipaa_kit" | "team" | "business";
+// Every value orgs.plan can hold. "pro" is the monthly vendor-file plan;
+// "hipaa_kit" is the one-off HIPAA AI Kit; "team" and "business" are legacy
+// subscriptions, no longer sold but still honoured for anyone who subscribed
+// before 2026-10-20.
+export type PlanId = "free" | "pro" | "hipaa_kit" | "team" | "business";
 
 export const PLAN_LABELS: Record<PlanId, string> = {
   free: "Free",
+  pro: "Pro",
   hipaa_kit: "HIPAA AI Kit",
   team: "Team",
   business: "Business",
@@ -37,20 +39,34 @@ export const planLabel = (plan: string | undefined | null): string =>
 
 // List price in USD for analytics items. Legacy plans keep the monthly price
 // they were sold at so an old subscriber's renewal still reports correctly.
-export const PLAN_PRICES: Record<PlanId, number> = { free: 0, hipaa_kit: 99, team: 49, business: 149 };
+export const PLAN_PRICES: Record<PlanId, number> = { free: 0, pro: 39, hipaa_kit: 99, team: 49, business: 149 };
 
-// A signed-in org has paid access if it bought the kit or holds a legacy
-// subscription. Paid unlocks staff sign-off links and the evidence page.
+// A signed-in org has paid access if it is on Pro, bought the kit or holds a
+// legacy subscription. Paid unlocks staff sign-off links and the evidence page.
 export const isPaidPlan = (plan: string | undefined | null): boolean =>
-  plan === "hipaa_kit" || plan === "team" || plan === "business";
+  plan === "pro" || plan === "hipaa_kit" || plan === "team" || plan === "business";
+
+/** Pro lifts the vendor-file limits. Nothing else does. */
+export const isProPlan = (plan: string | undefined | null): boolean => plan === "pro";
+
+// Vendor-file limits, read by the server checks, the upgrade prompts and the
+// pricing page. Reviews cost real money per document, hence the caps.
+export const LIMITS = {
+  freeVendors: 3,
+  freeReviews: 5,
+  proReviewsPerMonth: 200,
+  publicReviewsPerDay: 3,
+  publicReviewsPerDayGlobal: 150,
+};
 
 export type NavLink = { label: string; href: string };
 
 export const NAV: NavLink[] = [
+  { label: "Vendor files", href: "/vendor-files" },
+  { label: "Agreement checker", href: "/agreement-checker" },
   { label: "Tool directory", href: "/tools" },
   { label: "Compliance", href: "/compliance" },
   { label: "Policy generator", href: "/ai-usage-policy-generator" },
-  { label: "Frameworks", href: "/frameworks" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
 ];
@@ -74,9 +90,31 @@ export const KIT = {
   ],
 };
 
+// The monthly plan. One price, read by the vendor-file pages, the pricing page,
+// Stripe checkout and the GA purchase payload.
+export const PRO = {
+  id: "pro" as const,
+  name: "Pro",
+  price: PLAN_PRICES.pro,
+  cadence: "month",
+  href: "/vendor-files",
+  buyHref: "/signup?plan=pro",
+  blurb: "A file on every vendor, with reminders before anything renews.",
+  features: [
+    "Unlimited vendor files",
+    `Up to ${LIMITS.proReviewsPerMonth} contract reviews a month`,
+    "Renewal and notice reminders for every agreement",
+    "Originals stored with every review",
+    "Everything in the HIPAA AI Kit",
+  ],
+};
+
 // The plans checkout will start today. Team and Business are legacy: honoured
 // for existing subscribers, never sold.
-export const SELLABLE_PLANS: readonly string[] = [KIT.id];
+export const SELLABLE_PLANS: readonly string[] = [KIT.id, PRO.id];
+
+/** Plans sold as a subscription; the rest are paid once. */
+export const isSubscriptionPlan = (plan: string): boolean => plan === PRO.id;
 
 /** A ?plan= value worth acting on (only something on sale), else null. */
 export const buyIntent = (plan: string | undefined | null): string | null =>
@@ -103,15 +141,26 @@ export const PLANS = [
     name: "Free",
     price: 0,
     cadence: "forever",
-    blurb: "Write a policy and check any AI tool, no account needed.",
+    blurb: "Check agreements, look up AI tools and start a vendor list.",
     features: [
-      "AI usage policy generator, with a healthcare preset",
-      "Download as Markdown or save as PDF",
+      `Agreement checker: ${LIMITS.publicReviewsPerDay} BAA, DPA or contract reviews a day`,
+      `${LIMITS.freeVendors} vendor files and ${LIMITS.freeReviews} document reviews, with reminders`,
       "HIPAA, GDPR and training facts for 60 AI tools",
-      "Free workspace: tool register and saved policy versions",
+      "AI usage policy generator",
     ],
-    cta: "Generate a policy",
-    href: "/ai-usage-policy-generator",
+    cta: "Start free",
+    href: "/signup",
+  },
+  {
+    id: PRO.id,
+    name: PRO.name,
+    price: PRO.price,
+    cadence: PRO.cadence,
+    blurb: PRO.blurb,
+    features: PRO.features,
+    cta: "Start Pro",
+    href: PRO.buyHref,
+    featured: true,
   },
   {
     id: KIT.id,
@@ -119,9 +168,8 @@ export const PLANS = [
     price: KIT.price,
     cadence: KIT.cadence,
     blurb: KIT.blurb,
-    features: ["Everything in Free", ...KIT.features.slice(2)],
+    features: KIT.features.slice(1),
     cta: `Get the kit for $${KIT.price}`,
     href: KIT.href,
-    featured: true,
   },
 ] as const;

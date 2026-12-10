@@ -5,7 +5,7 @@ import { createAdminSupabase } from "@/lib/supabase/admin";
 import { captureServerError } from "@/lib/observability";
 import { planForSubscription } from "@/lib/stripe-events";
 import { checkoutPlanId, checkoutSessionProblem, purchaseFromSession, type PurchasePayload } from "./purchase";
-import { chargeRevokesKit, grantKit, isOwnKitSession } from "./kit";
+import { chargeRevokesKit, grantKit, isOwnKitSession, ownsKit } from "./kit";
 
 /** A verified Checkout return: the purchase to report, or a short code for why not. */
 export type CheckoutConfirmation =
@@ -49,7 +49,7 @@ export async function reconcileCheckoutSession(sessionId: string, orgId: string)
       return confirmed;
     }
     const { error } = await admin.from("orgs").update({
-      plan: planForSubscription(subscription?.status ?? "active", checkoutPlanId(session)),
+      plan: planForSubscription(subscription?.status ?? "active", checkoutPlanId(session), await ownsKit(admin, orgId)),
       stripe_customer_id: typeof session.customer === "string" ? session.customer : null,
       stripe_subscription_id: subscription?.id ?? (typeof session.subscription === "string" ? session.subscription : null),
     }).eq("id", orgId);

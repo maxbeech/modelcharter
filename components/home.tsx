@@ -7,6 +7,7 @@ import { KIT } from "@/lib/site";
 import { AppFrame } from "@/components/marketing";
 import { SignalConsole, type ConsoleStatus } from "@/components/console";
 import { PolicyDocMock, DirectoryMock, AttestMock, FeatureRow } from "@/components/mockups";
+import { SampleReviewCard } from "@/components/review/SampleReview";
 
 // ── Real data feeding the illustrations (single source of truth) ────────────
 const bandToStatus = (b: Band): ConsoleStatus => (b === "Low" ? "approved" : b === "High" ? "restricted" : "review");
@@ -107,6 +108,16 @@ export function HowItWorks() {
           { initials: "RT", team: "Customer success", signed: true },
           { initials: "KP", team: "Marketing", signed: false },
         ]} signed={23} total={25} />
+      </FeatureRow>
+
+      <FeatureRow
+        flip
+        eyebrow={<Eyebrow>And every vendor · Keep</Eyebrow>}
+        title="Know what each vendor contract says before it renews"
+        body="Drop in a contract, BAA or DPA and get the renewal date, the last day to cancel and any missing clauses, each quoted from the page it came from. Keep every vendor on file and get an email before a deadline passes."
+        cta={{ href: "/vendor-files", label: "See vendor files" }}
+      >
+        <SampleReviewCard />
       </FeatureRow>
     </Section>
   );

@@ -32,10 +32,17 @@ export async function isOwnKitSession(stripe: Stripe, sessionId: string): Promis
  * left alone rather than swapped for one its subscription webhooks would undo.
  */
 export async function grantKit(admin: Admin, orgId: string, customer: string | null): Promise<void> {
-  const { error } = await admin.from("orgs")
-    .update({ plan: KIT.id, ...(customer ? { stripe_customer_id: customer } : {}) })
+  // Dated first, whatever the plan: a Pro subscriber who bought the kit keeps
+  // it if Pro later lapses (see planForSubscription).
+  const dated = await admin.from("orgs")
+    .update({ kit_purchased_at: new Date().toISOString(), ...(customer ? { stripe_customer_id: customer } : {}) })
     .eq("id", orgId)
-    .not("plan", "in", "(team,business)");
+    .is("kit_purchased_at", null);
+  if (dated.error) throw dated.error;
+  const { error } = await admin.from("orgs")
+    .update({ plan: KIT.id })
+    .eq("id", orgId)
+    .not("plan", "in", "(pro,team,business)");
   if (error) throw error;
 }
 
@@ -53,7 +60,16 @@ export async function ownKitSessionForPaymentIntent(stripe: Stripe, paymentInten
 
 /** A refunded or disputed kit loses its access. Legacy subscribers are untouched. */
 export async function revokeKit(admin: Admin, orgId: string): Promise<void> {
+  const undated = await admin.from("orgs").update({ kit_purchased_at: null }).eq("id", orgId);
+  if (undated.error) throw undated.error;
   const { error } = await admin.from("orgs").update({ plan: "free" }).eq("id", orgId).eq("plan", KIT.id);
   if (error) throw error;
+}
+
+/** Whether the org bought the kit outright, so a lapsed subscription falls back to it. */
+export async function ownsKit(admin: Admin, orgId: string): Promise<boolean> {
+  const { data, error } = await admin.from("orgs").select("kit_purchased_at").eq("id", orgId).maybeSingle();
+  if (error) throw error;
+  return Boolean(data?.kit_purchased_at);
 }
 

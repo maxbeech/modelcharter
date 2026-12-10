@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { checkoutSessionIsFunded } from "../stripe-events";
+import { checkoutSessionIsFunded, subscriptionPlanId, type SubscriptionPlan } from "../stripe-events";
 import { KIT, PLAN_LABELS, PLAN_PRICES } from "../site";
 
 /** What the GA4 `purchase` event carries, read from a confirmed Checkout Session. */
@@ -18,15 +18,15 @@ type SessionForPurchase = Pick<
   "id" | "mode" | "status" | "payment_status" | "amount_total" | "currency" | "client_reference_id" | "metadata"
 >;
 
-export type PaidPlanId = typeof KIT.id | "team" | "business";
+export type PaidPlanId = typeof KIT.id | SubscriptionPlan;
 
 /**
  * The plan a Checkout Session grants. A one-off payment is the kit; a
- * subscription is a legacy Team or Business plan.
+ * subscription is Pro, or a legacy Team or Business plan.
  */
 export function checkoutPlanId(session: Pick<Stripe.Checkout.Session, "metadata" | "mode">): PaidPlanId {
   if (session.mode === "payment") return KIT.id;
-  return session.metadata?.plan === "business" ? "business" : "team";
+  return subscriptionPlanId(session.metadata?.plan);
 }
 
 /**

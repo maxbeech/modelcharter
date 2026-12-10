@@ -4,6 +4,7 @@ import { Inter, Fraunces } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import { SITE, NAV } from "@/lib/site";
+import { MobileNav } from "@/components/MobileNav";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { LogoLink, SignalMark } from "@/components/brand";
@@ -29,21 +30,22 @@ export const metadata: Metadata = {
 function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/80 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
         <LogoLink />
         <nav className="flex items-center gap-1 text-sm font-medium text-ink-soft">
-          {NAV.map((l) => (
-            <Link key={l.href} href={l.href} className="hidden rounded-md px-3 py-2 transition-colors hover:text-ink md:inline">
+          {NAV.filter((l) => l.href !== "/ai-usage-policy-generator").map((l) => (
+            <Link key={l.href} href={l.href} className="hidden rounded-md px-3 py-2 transition-colors hover:text-ink xl:inline">
               {l.label}
             </Link>
           ))}
-          <Link href="/login" className="hidden rounded-md px-3 py-2 transition-colors hover:text-ink sm:inline">Log in</Link>
+          <Link href="/login" className="hidden rounded-md px-3 py-2 transition-colors hover:text-ink xl:inline">Log in</Link>
           <Link
             href="/ai-usage-policy-generator"
-            className="ml-1 rounded-full bg-brand-700 px-4 py-2 font-semibold text-white shadow-sm transition-colors hover:bg-brand-800"
+            className="ml-1 hidden whitespace-nowrap rounded-full bg-brand-700 px-4 py-2 font-semibold sm:inline-flex text-white shadow-sm transition-colors hover:bg-brand-800"
           >
             Generate a policy
           </Link>
+          <MobileNav links={NAV} />
         </nav>
       </div>
     </header>
@@ -60,11 +62,11 @@ function Footer() {
             <span className="text-[1.15rem] font-semibold tracking-tight text-ink">ModelCharter</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-            AI governance for teams that do not have a compliance department.
+            Vendor contracts and AI governance for teams without a legal or compliance department.
           </p>
         </div>
-        <FooterCol title="Product" links={[["AI Tool Risk Directory", "/tools"], ["AI vendor risk assessment", "/ai-vendor-risk-assessment"], ["Compare tools", "/compare"], ["AI usage policy generator", "/ai-usage-policy-generator"], ["HIPAA AI Kit", "/hipaa-ai-kit"], ["Pricing", "/pricing"]]} />
-        <FooterCol title="Compliance" links={[["HIPAA-compliant AI tools", "/compliance/hipaa"], ["GDPR-ready AI tools", "/compliance/gdpr"], ["SOC 2 AI tools", "/compliance/soc-2"], ["Tools that don't train on your data", "/compliance/no-training"]]} />
+        <FooterCol title="Product" links={[["Vendor files", "/vendor-files"], ["Agreement checker", "/agreement-checker"], ["AI Tool Risk Directory", "/tools"], ["AI vendor risk assessment", "/ai-vendor-risk-assessment"], ["Compare tools", "/compare"], ["AI usage policy generator", "/ai-usage-policy-generator"], ["HIPAA AI Kit", "/hipaa-ai-kit"], ["Pricing", "/pricing"]]} />
+        <FooterCol title="Compliance" links={[["BAA checklist", "/business-associate-agreement"], ["DPA checklist", "/data-processing-agreement"], ["HIPAA-compliant AI tools", "/compliance/hipaa"], ["GDPR-ready AI tools", "/compliance/gdpr"], ["SOC 2 AI tools", "/compliance/soc-2"], ["Tools that don't train on your data", "/compliance/no-training"]]} />
         <FooterCol title="Company" links={[["Blog", "/blog"], ["What is AI compliance?", "/blog/what-is-ai-compliance"], ["What is AI attestation?", "/blog/what-is-ai-attestation"], ["ChatGPT for work", "/blog/chatgpt-for-work"], ["Glossary", "/glossary"], ["Frameworks", "/frameworks"], ["About", "/about"], ["Contact", "/contact"], ["Security", "/security"]]} />
       </div>
       <div className="border-t border-line">
