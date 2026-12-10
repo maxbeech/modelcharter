@@ -1,5 +1,10 @@
 # Changelog
 
+
+## 2026-12-10
+
+- Sentry logs quota: the console integration now forwards only `warn` and `error` to Sentry logs. `log` and `info` lines stay in the host logs. The previous setting sent every console line, which used up the shared monthly logs allowance.
+
 ## 2026-12-07: confirmation links opened in another browser lead to log in
 
 Why: Sentry MODELCHARTER_WEB-8 (`AuthPKCECodeVerifierMissingError` on `GET /auth/confirm`). A PKCE confirmation code can only become a session in the browser that signed up. Supabase has already verified the email by the time it hands out that code, so the account is confirmed even when the exchange fails. The route now sends those cases (missing verifier, bad verifier, used or expired code) to `/login?confirm=signin`, which says the email is confirmed and asks the person to log in, and no longer reports them to Sentry. Unknown failures are still reported.
