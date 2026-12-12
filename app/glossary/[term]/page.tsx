@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui";
 import { CtaBanner } from "@/components/page";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { TERM_GUIDES } from "@/lib/related";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ term: str
   const t = getTerm(term);
   if (!t) return {};
   return pageMeta({
-    title: `${t.term}: what it means`,
+    title: [`${t.term}: what it means`, t.term],
     description: t.short,
     path: `/glossary/${t.slug}`,
     keywords: [t.keyword, t.term.toLowerCase(), ...(t.aka ?? []).map((a) => a.toLowerCase())],
@@ -58,6 +60,7 @@ export default async function Page({ params }: { params: Promise<{ term: string 
               </div>
             </div>
           )}
+          <RelatedLinks className="mt-9 border-t border-line pt-6" guides={TERM_GUIDES[t.slug] ?? []} guidesTitle="Guides that use this term" />
         </article>
       </Section>
       <CtaBanner title="See which tools pass" body="The AI Tool Risk Directory checks every tool against these controls, sourced from the vendor's own policies." href="/tools" label="Browse the directory" />

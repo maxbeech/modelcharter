@@ -5,6 +5,8 @@ import { FRAMEWORKS, getFramework } from "@/lib/frameworks";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui";
 import { pageMeta, faqLd, breadcrumbLd, articleLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { FRAMEWORK_GUIDES } from "@/lib/related";
 
 // Standalone guides worth reading alongside a framework page.
 const RELATED_GUIDES: Record<string, { href: string; title: string }[]> = {
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const f = getFramework(slug);
   if (!f) return {};
   return pageMeta({
-    title: `${f.name} for small teams: what it requires`,
+    title: [`${f.name} for small teams: what it requires`, `${f.name} for small teams`],
     description: `${f.summary.slice(0, 150)} What ${f.name} means for a team without a compliance department, and how an AI usage policy helps.`,
     path: `/frameworks/${f.slug}`,
     keywords: [f.name.toLowerCase(), `${f.name.toLowerCase()} compliance`, `${f.name.toLowerCase()} for small business`, "ai governance"],
@@ -81,6 +83,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </ul>
               </>
             )}
+
+            <RelatedLinks className="mt-9" guides={FRAMEWORK_GUIDES[f.slug] ?? []} guidesTitle={`Guides on ${f.name}`} links={[{ href: "/ai-usage-policy-generator", label: "Free AI usage policy generator" }, { href: "/frameworks", label: "All frameworks" }]} linksTitle="Related pages" />
 
             <h2 className="mt-9 font-display text-xl font-semibold text-ink">FAQ</h2>
             <dl className="mt-3 space-y-4">

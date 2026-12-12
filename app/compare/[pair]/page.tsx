@@ -7,6 +7,8 @@ import { popularComparePairs, parsePair } from "@/lib/compare";
 import { JsonLd } from "@/components/JsonLd";
 import { RiskPill, VerdictTag, Section } from "@/components/ui";
 import { pageMeta, breadcrumbLd, faqLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { guidesForTool, rank } from "@/lib/related";
 
 // Any valid two-tool pair renders; popular pairs are pre-built, the rest render
 // on demand and cache.
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   if (!r) return {};
   const [a, b] = r;
   return pageMeta({
-    title: `${a.name} vs ${b.name}: which is safer for work?`,
+    title: [`${a.name} vs ${b.name}: which is safer for work?`, `${a.name} vs ${b.name}: which is safer?`, `${a.name} vs ${b.name}`],
     description: `${a.name} and ${b.name} compared on data training, retention, SOC 2, GDPR DPA and HIPAA, sourced from each vendor&apos;s own policies and rated for at-work use.`,
     path: `/compare/${pair}`,
     keywords: [`${a.name.toLowerCase()} vs ${b.name.toLowerCase()}`, `${a.name.toLowerCase()} or ${b.name.toLowerCase()}`, "ai tool comparison"],
@@ -109,6 +111,16 @@ export default async function Page({ params }: { params: Promise<{ pair: string 
         <p className="mt-6 text-sm text-ink-soft">
           Full profiles: <Link href={`/tools/${a.slug}`} className="text-brand-700 hover:underline">{a.name}</Link> · <Link href={`/tools/${b.slug}`} className="text-brand-700 hover:underline">{b.name}</Link>. Facts are sourced from each vendor&apos;s own policies; confirm the tier before relying on them.
         </p>
+        <RelatedLinks
+          guides={rank([...guidesForTool(a.slug, 3), ...guidesForTool(b.slug, 3)]).slice(0, 4)}
+          guidesTitle="Guides on choosing between them"
+          links={[
+            { href: `/tools/${a.slug}/training`, label: `Does ${a.name} train on your data?` },
+            { href: `/tools/${b.slug}/training`, label: `Does ${b.name} train on your data?` },
+            { href: "/compare", label: "More AI tool comparisons" },
+          ]}
+          linksTitle="Related pages"
+        />
       </Section>
     </>
   );

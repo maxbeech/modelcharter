@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TOOLS, CATEGORY_LABELS } from "@/lib/ai-tools";
+import { TOOLS, CATEGORY_LABELS, getTool } from "@/lib/ai-tools";
+import { getQuestion } from "@/lib/registry-questions";
 import { scoreTool } from "@/lib/risk";
 import { HUBS, HUB_BY_SLUG, USE_CASES, USE_CASE_BY_SLUG } from "@/lib/registry-frameworks";
 import { JsonLd } from "@/components/JsonLd";
 import { RiskPill, Section } from "@/components/ui";
 import { PageHero } from "@/components/page";
 import { pageMeta, datasetLd, breadcrumbLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { HUB_GUIDES } from "@/lib/related";
 import { HipaaHub } from "./HipaaHub";
 
 export const dynamicParams = false;
@@ -58,6 +61,20 @@ export default async function Page({ params }: { params: Promise<{ framework: st
           <p className="text-sm text-ink-faint">{pass.length} of {TOOLS.length} tools in the directory qualify on the facts we could verify. Always confirm the current tier and terms with the vendor.</p>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2">{pass.map((s) => <ToolRow key={s} slug={s} />)}</div>
           <p className="mt-8 text-sm text-ink-soft">Browse the full <Link href="/tools" className="text-brand-700 hover:underline">AI Tool Risk Directory</Link> or see other <Link href="/compliance" className="text-brand-700 hover:underline">compliance frameworks</Link>.</p>
+          <RelatedLinks
+            guides={HUB_GUIDES[hub.slug] ?? []}
+            guidesTitle={`Guides on ${hub.label} and AI tools`}
+            links={[
+              ...pass.slice(0, 3).flatMap((s) => {
+                const tool = getTool(s);
+                const q = getQuestion(hub.slug === "soc-2" ? "soc2" : hub.slug === "iso-27001" ? "iso27001" : hub.slug === "no-training" ? "training" : hub.slug);
+                return tool && q ? [{ href: `/tools/${s}/${q.slug}`, label: q.ask(tool.name) }] : [];
+              }),
+              { href: "/ai-usage-policy-generator", label: "Free AI usage policy generator" },
+              { href: "/compare", label: "Compare AI tools side by side" },
+            ]}
+            linksTitle="Related pages"
+          />
         </Section>
       </>
     );
@@ -81,6 +98,12 @@ export default async function Page({ params }: { params: Promise<{ framework: st
           );
         })}
         <p className="text-sm text-ink-soft">See every framework on the <Link href="/compliance" className="text-brand-700 hover:underline">compliance hub</Link>, or generate a tailored <Link href="/ai-usage-policy-generator" className="text-brand-700 hover:underline">AI usage policy</Link> for your team.</p>
+        <RelatedLinks
+          guides={HUB_GUIDES[u.slug] ?? []}
+          guidesTitle={`Guides for ${u.label.toLowerCase()} teams`}
+          links={u.keyFrameworks.map((fw) => HUB_BY_SLUG[fw]).filter(Boolean).map((h) => ({ href: `/compliance/${h.slug}`, label: h.title }))}
+          linksTitle="Frameworks that matter here"
+        />
       </Section>
     </>
   );

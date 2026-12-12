@@ -9,6 +9,9 @@ import { RiskPill, VerdictTag, Section } from "@/components/ui";
 import { RiskGauge } from "@/components/marketing";
 import { HUBS } from "@/lib/registry-frameworks";
 import { pageMeta, faqLd, breadcrumbLd, softwareAppLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { guidesForTool } from "@/lib/related";
+import { popularComparePairs } from "@/lib/compare";
 
 export const dynamicParams = false;
 // Vendor records are static but reviewed on a predictable weekly ISR cadence.
@@ -22,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = getTool(slug);
   if (!t) return {};
   return pageMeta({
-    title: `Is ${t.name} safe for work? Data & privacy risk`,
+    title: [`Is ${t.name} safe for work? Data and privacy risk`, `Is ${t.name} safe for work?`, `${t.name} data privacy`],
     description: bandSummary(t) + ` See ${t.name}'s data training, retention, SOC 2, GDPR DPA and HIPAA status, sourced from ${t.vendor}'s own policies.`,
     path: `/tools/${t.slug}`,
     keywords: [`is ${t.name.toLowerCase()} safe`, `${t.name.toLowerCase()} privacy`, `${t.name.toLowerCase()} data`, `does ${t.name.toLowerCase()} train on your data`],
@@ -157,6 +160,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             . To decide whether to approve it, follow our guide to <Link href="/blog/ai-risk-assessment-guide" className="text-brand-700 hover:underline">running an AI risk assessment</Link>, then record the decision in an <Link href="/blog/how-to-write-an-ai-usage-policy" className="text-brand-700 hover:underline">AI usage policy</Link>.
           </p>
         </div>
+
+        <RelatedLinks
+          guides={guidesForTool(t.slug, 4)}
+          guidesTitle={`Guides on ${t.name} and AI tool risk`}
+          links={[
+            ...popularComparePairs().filter((p) => p.split("-vs-").includes(t.slug)).slice(0, 3).map((p) => {
+              const [x, y] = p.split("-vs-");
+              const other = getTool(x === t.slug ? y : x);
+              return { href: `/compare/${p}`, label: `${t.name} vs ${other?.name ?? ""}` };
+            }),
+            { href: "/ai-vendor-risk-assessment", label: "AI vendor risk assessment" },
+            { href: "/ai-usage-policy-generator", label: "Free AI usage policy generator" },
+          ]}
+          linksTitle="Compare and assess"
+        />
 
         {related.length > 0 && (
           <div className="mt-12">

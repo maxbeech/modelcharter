@@ -8,6 +8,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui";
 import { CtaBanner, FaqSection } from "@/components/page";
 import { pageMeta, articleLd, breadcrumbLd, faqLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { relatedForGuide } from "@/lib/related";
+import { POST_SEO } from "@/lib/seo-overrides";
 
 // Parses "text [link text](/href) more text" into real Link/<a> nodes so body
 // copy can carry genuine, crawlable internal and external links.
@@ -50,14 +53,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return pageMeta({ title: p.title, description: p.description, path: `/blog/${p.slug}`, keywords: [p.keyword] });
+  const o = POST_SEO[p.slug];
+  return pageMeta({
+    title: o?.titles ? [...o.titles, p.title] : p.title,
+    description: o?.description ? [o.description, p.description] : p.description,
+    path: `/blog/${p.slug}`,
+    keywords: [p.keyword],
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();
-  const more = POSTS.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
+  // Guides in the same topic clusters (those already earning impressions first), then
+  // same-category guides so a guide outside every cluster still links on.
+  const { guides: clustered, surfaces } = relatedForGuide(p.slug, 6);
+  const sameCategory = POSTS.filter((x) => x.slug !== p.slug && x.category === p.category && !clustered.includes(x.slug)).map((x) => x.slug);
+  const more = [...clustered, ...sameCategory].slice(0, 6).map((s) => POSTS.find((x) => x.slug === s)!).filter(Boolean);
   return (
     <>
       <JsonLd data={articleLd({ title: p.title, description: p.description, path: `/blog/${p.slug}`, date: p.date, author: p.author })} />
@@ -160,6 +173,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </p>
             </div>
           )}
+          <RelatedLinks className="mt-8" links={surfaces} linksTitle="Tools and pages that go with this guide" />
         </article>
       </Section>
       {p.faqs && p.faqs.length > 0 && <FaqSection faqs={p.faqs} columns={2} />}

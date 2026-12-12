@@ -15,6 +15,11 @@ export interface QuestionDef {
   label: string;
   framework: string; // matching /compliance hub slug
   ask: (name: string) => string;
+  /**
+   * Search titles, most specific first. People search "<tool> dpa" and "<tool> soc 2 report"
+   * rather than the question, so the first candidate names what the page shows. The H1 stays `ask`.
+   */
+  titles: (name: string) => string[];
   passes: (t: AiTool) => boolean | null;
   answer: (t: AiTool) => string;
   keywords: (name: string) => string[];
@@ -32,6 +37,7 @@ const DEFS: Record<QuestionSlug, QuestionDef> = {
     label: "HIPAA",
     framework: "hipaa",
     ask: (n) => `Is ${n} HIPAA compliant?`,
+    titles: (n) => [`Is ${n} HIPAA compliant? BAA status and plans`, `Is ${n} HIPAA compliant? BAA status`, `Is ${n} HIPAA compliant?`, `${n} HIPAA`],
     passes: (t) => (t.hipaaBaa === null ? null : t.hipaaBaa === "yes"),
     // Direct answer first. When the dataset names the plans that carry a BAA
     // (hipaa_baa_plans), the answer says exactly which ones, and which not.
@@ -52,6 +58,7 @@ const DEFS: Record<QuestionSlug, QuestionDef> = {
     label: "GDPR",
     framework: "gdpr",
     ask: (n) => `Is ${n} GDPR compliant?`,
+    titles: (n) => [`Is ${n} GDPR compliant? DPA status and details`, `Is ${n} GDPR compliant? DPA status`, `Is ${n} GDPR compliant?`, `${n} GDPR`],
     passes: (t) => (t.gdprDpa === null ? null : t.gdprDpa === "yes"),
     answer: (t) =>
       t.gdprDpa === null
@@ -66,6 +73,7 @@ const DEFS: Record<QuestionSlug, QuestionDef> = {
     label: "SOC 2",
     framework: "soc-2",
     ask: (n) => `Is ${n} SOC 2 compliant?`,
+    titles: (n) => [`Is ${n} SOC 2 compliant? Report and certification`, `Is ${n} SOC 2 compliant? Report status`, `Is ${n} SOC 2 compliant?`, `${n} SOC 2`],
     passes: (t) => (t.soc2 === null ? null : t.soc2 === "yes"),
     answer: (t) =>
       t.soc2 === null
@@ -80,6 +88,7 @@ const DEFS: Record<QuestionSlug, QuestionDef> = {
     label: "ISO 27001",
     framework: "iso-27001",
     ask: (n) => `Is ${n} ISO 27001 certified?`,
+    titles: (n) => [`Is ${n} ISO 27001 certified? Certificate status`, `Is ${n} ISO 27001 certified?`, `${n} ISO 27001`],
     passes: (t) => (t.iso27001 === null ? null : t.iso27001 === "yes"),
     answer: (t) =>
       t.iso27001 === null
@@ -94,6 +103,7 @@ const DEFS: Record<QuestionSlug, QuestionDef> = {
     label: "Training on your data",
     framework: "no-training",
     ask: (n) => `Does ${n} train on your data?`,
+    titles: (n) => [`Does ${n} train on your data? Opt-out and tiers`, `Does ${n} train on your data?`, `${n} data training`],
     passes: (t) => (t.trainsOnPersonalData === null ? null : t.trainsOnPersonalData === "no"),
     answer: (t) =>
       t.trainsOnPersonalData === null

@@ -85,6 +85,13 @@ guessed. Risk scoring is transparent and deterministic (`lib/risk.ts`).
 
 ## Search visibility
 
+Internal links come from `lib/related.ts`: guides sit in topic clusters and
+`components/RelatedLinks.tsx` renders them on guides, tool, answer, compare, hub,
+glossary and framework pages. Adding a guide means adding its slug to a cluster
+(`test/related-links.test.mts` fails otherwise). Page titles and snippets can be
+a list of candidates in `pageMeta`; the first that fits 60 and 160 characters is
+used, and `lib/seo-overrides.ts` holds per-guide search titles.
+
 `lib/site.ts` is the canonical source for the public origin. The sitemap, robots
 file, metadata and structured data all use `https://www.modelcharter.com`; Helm7
 permanently redirects the apex host to it. Tool profiles and their focused

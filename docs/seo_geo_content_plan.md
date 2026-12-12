@@ -88,3 +88,33 @@ All other researched keywords, grouped by parent pillar. Ordered by volume, then
 **Cluster F: parent: responsible ai:** responsible use of ai (90 / MED CI:42) · responsible ai governance (20 / MED CI:66) · ai ethics and governance (40 / HIGH CI:77) · ai governance and ethics (10 / MED CI:57) · responsible ai practices (10 / MED CI:55) · ai ethics policy (10 / LOW CI:29)
 
 **Cluster G: parent: ai policy (employee angle):** policy in ai (10 / MED CI:50) · ai policy research (10 / LOW CI:7) · ai policy for employees (10 / HIGH CI:86)
+
+---
+
+## 6. Corrections, 11 Dec 2026
+
+Sections 1 to 5 are UK volumes from 18 Oct. The people finding the site are mostly in the US, so these US averages (Keyword Planner, 12 months to Nov 2026, checked 11 Dec) are what to weigh targets against. Search Console, 90 days to 10 Dec, shows what already ranks.
+
+**Under-weighted in sections 1 to 5**
+- iso 27001 | 18,100 / MED CI:41 | The plan has no ISO 27001 term at all. `/glossary/iso-27001` has 416 impressions at position 63 and `/tools/<tool>/iso27001` pages already sit at positions 7 to 9. Head term; it will not move in a quarter, so link to it rather than write more.
+- hipaa compliant ai | 6,600 / MED CI:49 | Spiked to 27,100 in Aug and is 2,400 now. `/compliance/hipaa` carries it (retitled around "who signs a BAA"). Plan on 2,000 to 3,000.
+- claude for business | 2,400 / MED CI:41 | Matches `/blog/claude-for-business-review`; the plan only had "claude ai business" (50).
+- chatgpt for work | 1,600 / LOW CI:30 | Was 5,400 in July, 480 now. Guide retitled to the exact phrase.
+- ai privacy concerns | 480 / LOW CI:29 | The plan lists 50 (UK). Already 1,530 impressions at position 25; the guide is now in 15 guide, hub, term and framework lists, and on every tool's GDPR and training answer page.
+- ai usage policy 320, ai acceptable use policy 260, best ai marketing tools 390, best ai tools for small business 320, ai governance software 390, ai risk assessment 320, ai trism 320, is copilot safe 260.
+
+**Over-weighted (UK figure looked bigger, or nobody searches it)**
+- code of conduct for ai | 10 | 268 impressions but 3 clicks. Leave the guide, do not write more.
+- ai policy for employees | 20, ai vendor risk assessment | 30, ai attestation | 50, eu ai act deadline | 40. Worth a good page each, not a campaign.
+- elevenlabs dpa | 30 (130 impressions at position 6.5). Tiny but the pattern matters: people search "<tool> dpa". GDPR question titles now name the DPA.
+- is midjourney safe | 30, is chatgpt safe for work | 10.
+
+**Wrong targets, now fixed**
+- Title for each tool's GDPR, SOC 2, HIPAA, ISO 27001 and training page now names what the page shows ("DPA status", "report and certification", "BAA status and plans", "certificate status", "opt-out and tiers"), instead of repeating the H1.
+- Tool profile titles were 38 of 60 over 60 characters with the brand; they now drop the brand before they truncate.
+- Plan terms with no Planner figure (`how to mitigate ai risk`, `soc 2 compliant ai tools`, `ai tools that don't train on your data`, `devin soc 2`, `asana ai gdpr`) are not worth a page of their own; the question pages already answer them.
+
+**Priority order for the next three months**
+1. Let the related-links change settle (about 6 weeks), then re-read page 1 to 3 positions for the 16 lift guides.
+2. Tool question pages at positions 5 to 9 (`/tools/devin/soc2`, `/tools/asana-ai/gdpr`, `/tools/synthesia/gdpr`, `/tools/elevenlabs/gdpr`) are the cheapest clicks. Their titles changed in this pass.
+3. Merge or retire near-duplicate guides (proposals in `docs/link-keyword-sweep-2026-12-11.md`); do not add guides.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11: internal links, search titles and keyword corrections
+
+Why: almost all impressions are on the directory pages (tool profiles, the five answers per tool, compare pairs, hubs, glossary) and they linked to two fixed guides, while 38 of the 64 guides had no category and so showed the same three "related" posts. Search Console (90 days) also shows many answer pages at positions 5 to 9 with about 1,000 impressions and almost no clicks, so the title is the lever there.
+
+- **Related links** (`lib/related.ts`, `components/RelatedLinks.tsx`). Guides sit in six topic clusters (governance, policy, risk, regulation, privacy, work tools), each naming the directory pages that belong beside it. Guides that earn impressions but rank past page one are listed first. Every page type now links to relevant guides: guides link to six neighbours plus tools, hubs and frameworks; tool, answer, compare, hub, glossary and framework pages link to the guides on their topic. Replaces the two hard-coded guide links on tool pages and the `RELATED_GUIDES` map on framework pages.
+- **Title and snippet fitting** (`lib/seo.ts`). `pageMeta` takes one string or a list of candidates, most specific first; the first that fits 60 characters (or 160 for the snippet) wins, and the brand is dropped before a title would be cut. 38 of 60 tool profile titles, 52 of 64 guide titles and every compare title were over 60 with the brand.
+- **Answer-page titles** (`lib/registry-questions.ts`). Each question has a `titles` list that names what the page shows ("DPA status", "report and certification", "BAA status and plans", "certificate status", "opt-out and tiers"). The H1 is unchanged. Snippets now add "Sourced from the vendor's own policies" where there is room.
+- **Guide overrides** (`lib/seo-overrides.ts`). Five guides retitled toward the phrase people search: AI risk management software, "Is Microsoft Copilot safe?", ChatGPT for work, AI usage policy, and the GitHub Copilot Trust Center title (was 64 characters). On-page headlines are unchanged.
+- **Plan** (`docs/seo_geo_content_plan.md`, section 6). US volumes checked 11 Dec 2026; adds ISO 27001 (18,100), corrects over- and under-weighted terms.
+- **Proposals, not applied** (`docs/link-keyword-sweep-2026-12-11.md`). Nothing was noindexed, redirected or deleted.
+- **Tests.** `test/related-links.test.mts` (887 assertions, in `npm test`): every slug is a real guide, every guide is in a cluster, links to at least three guides and is itself linked from another guide, every hub, term, framework and tool gets guides, title candidates fit, overrides fit and contain no em dash.
+
 ## 2026-12-10: vendor files, the agreement checker and Pro
 
 Why: almost nobody converted from the HIPAA kit, and the traffic that arrives is checking a vendor's terms. Vendor files turn that check into an ongoing job. The plan and reasoning are in `docs/vendor_file_plan.md`.

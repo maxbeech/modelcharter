@@ -8,6 +8,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { RiskPill, Section } from "@/components/ui";
 import { HUB_BY_SLUG } from "@/lib/registry-frameworks";
 import { pageMeta, faqLd, breadcrumbLd } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { QUESTION_GUIDES, guidesForTool, rank } from "@/lib/related";
 import { hipaaToolFaqs } from "@/lib/hipaa-directory";
 import { BaaAtAGlance, SaferAlternatives, PracticeCta } from "./HipaaDetails";
 
@@ -27,10 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const t = getTool(slug);
   const q = getQuestion(question);
   if (!t || !q) return {};
-  const title = q.ask(t.name);
+  const answer = q.answer(t);
   return pageMeta({
-    title,
-    description: q.answer(t).slice(0, 155),
+    title: q.titles(t.name),
+    description: [`${answer} Sourced from ${t.vendor}'s own policies.`, answer],
     path: `/tools/${t.slug}/${q.slug}`,
     keywords: q.keywords(t.name.toLowerCase()),
     indexable: isQuestionPageIndexable(t, q),
@@ -157,6 +159,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string;
             <p className="mt-6 text-sm text-ink-soft">
               See the full <Link href={`/tools/${t.slug}`} className="text-brand-700 hover:underline">{t.name} risk profile</Link>, with every data-handling fact and its source, or browse all <Link href="/tools" className="text-brand-700 hover:underline">rated AI tools</Link>.
             </p>
+            <RelatedLinks
+              className="mt-10"
+              guides={rank([...(QUESTION_GUIDES[q.slug] ?? []), ...guidesForTool(t.slug)]).slice(0, 4)}
+              guidesTitle={`Guides on ${q.label} and ${t.name}`}
+              links={[
+                { href: `/compliance/${q.framework}`, label: `Every rated tool on ${q.label}` },
+                ...(hub ? [{ href: "/compare", label: "Compare AI tools side by side" }] : []),
+                { href: "/ai-usage-policy-generator", label: "Free AI usage policy generator" },
+              ]}
+              linksTitle="Related pages"
+            />
           </div>
           <aside className="space-y-4">
             <div className="rounded-2xl border border-line bg-white p-5">
