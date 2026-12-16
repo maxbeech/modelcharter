@@ -32,7 +32,7 @@ Free stops short of the job on purpose: three vendor files is enough to feel the
 3. **Verify.** The server checks every quote against the extracted text. A finding whose quote cannot be found is marked unverified in the UI rather than shown as fact.
 4. **Compute.** Deadlines are computed deterministically (`lib/review/deadlines.ts`): term end rolled forward through renewals, the last day to give notice, and the next action. The model never does date arithmetic.
 5. **Correct.** The user can override any extracted date. The override is what the reminders use.
-6. **Remind.** The Helm7 cron `vendor-reminders` calls `/api/cron/vendor-reminders` daily at 13:15 UTC. It records a reminder 30 and 7 days before each notice deadline and term end, and emails workspace members once OpenHelm Mail is configured (`OPENHELM_API_KEY`, `OPENHELM_MAIL_INBOX_ID`). Until then the dates show on the dashboard and the cron reports `mail: not_configured`.
+6. **Remind.** The Helm7 cron `vendor-reminders` calls `/api/cron/vendor-reminders` daily at 13:15 UTC. It records a reminder 30 and 7 days before each notice deadline and term end, and emails workspace members once ThreadCamp is configured (`THREADCAMP_API_KEY`, `THREADCAMP_FROM_EMAIL`). Until then the dates show on the dashboard and the cron reports `mail: not_configured`.
 
 ## Checklists (single source: `lib/review/checklists.ts`)
 
@@ -81,4 +81,4 @@ The same definitions drive the prompt, the result UI and the public guide pages,
 
 Shipped: data layer and RLS, review engine, public checker, BAA and DPA guides, `/vendor-files`, vendor workspace, dashboard and billing changes, homepage section, reminders cron, Stripe Pro price, Helm7 secrets. Tests: `test/review.test.mts`, `test/llm.test.mts`, `test/sql/vendor-files.test.sql` (run by `test/rls.test.mts`).
 
-Still open: OpenHelm Mail env on Helm7, so reminders are emailed rather than only shown.
+Reminder emails go through ThreadCamp (`THREADCAMP_API_KEY`, `THREADCAMP_FROM_EMAIL`, set on Helm7 on 2026-12-16), sent from hello@mail.modelcharter.com.

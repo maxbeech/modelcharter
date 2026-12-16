@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminSupabase } from "@/lib/supabase/admin";
 import { captureServerError } from "@/lib/observability";
 import { checkCronAuth } from "@/lib/cron-auth";
-import { emailEnabled, sendEmail } from "@/lib/openhelm-mail";
+import { emailEnabled, sendEmail } from "@/lib/threadcamp-mail";
 import { todayIso } from "@/lib/review/deadlines";
 import { reminderDue, type DocTerms, type ReminderKind } from "@/lib/review/upcoming";
 import { reminderEmail, type ReminderItem } from "@/lib/review/reminders";
@@ -68,6 +68,12 @@ export async function GET(request: Request) {
     if (!to.length) continue;
     const { subject, markdown } = reminderEmail(group.items, today, SITE.url);
     const res = await sendEmail({ to, subject, markdown, clientId: `vendor-reminders:${orgId}:${today}` });
+    // A 2xx can still be a message held for approval or dropped on a test key: neither is delivered.
+    if (res.sent && ["pending_approval", "test"].includes(res.status)) {
+      failed += group.items.length;
+      captureServerError(new Error("reminder email not delivered"), { scope: "cron-vendor-reminders", stage: "send", orgId, status: res.status });
+      continue;
+    }
     if (res.sent) {
       emailed += group.items.length;
       await admin.from("vendor_reminders").update({ emailed: true }).in("id", group.ids);

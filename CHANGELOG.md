@@ -21,6 +21,10 @@ Why: almost all impressions are on the directory pages (tool profiles, the five 
 - **Proposals, not applied** (`docs/link-keyword-sweep-2026-12-11.md`). Nothing was noindexed, redirected or deleted.
 - **Tests.** `test/related-links.test.mts` (887 assertions, in `npm test`): every slug is a real guide, every guide is in a cluster, links to at least three guides and is itself linked from another guide, every hub, term, framework and tool gets guides, title candidates fit, overrides fit and contain no em dash.
 
+## 2026-12-16: reminder emails through ThreadCamp
+
+- Vendor reminder emails now send through ThreadCamp from `hello@mail.modelcharter.com` (shared client `lib/threadcamp-mail.ts`, replacing the OpenHelm Mail copy). `THREADCAMP_API_KEY` and `THREADCAMP_FROM_EMAIL` are set on Helm7. A message ThreadCamp holds for approval or drops on a test key is not marked as emailed and is retried the next day.
+
 ## 2026-12-10: vendor files, the agreement checker and Pro
 
 Why: almost nobody converted from the HIPAA kit, and the traffic that arrives is checking a vendor's terms. Vendor files turn that check into an ongoing job. The plan and reasoning are in `docs/vendor_file_plan.md`.
@@ -29,7 +33,7 @@ Why: almost nobody converted from the HIPAA kit, and the traffic that arrives is
 - **Model provider** (`lib/ai/llm.ts`). The Claude API when `ANTHROPIC_API_KEY` is set, otherwise OpenRouter. Chosen by configuration, never as a runtime fallback. A failed review refunds the allowance.
 - **Public pages.** `/agreement-checker` (free, 3 a day per visitor), `/business-associate-agreement` and `/data-processing-agreement` guides with the checker built in, and `/vendor-files`, which shows a real review of Dropbox's published DPA. All revalidate weekly and are in the sitemap and `llms.txt`. The homepage, footer and pricing page link to them.
 - **Vendor workspace.** `/dashboard/vendors` lists vendors with a "Coming up" timeline. Each vendor page holds its documents, the review, editable dates and the original file. The dashboard shows the next 60 days.
-- **Reminders.** New Helm7 cron `vendor-reminders` calls `/api/cron/vendor-reminders` daily. Emails need OpenHelm Mail configured; until then the cron records reminders and says mail is off.
+- **Reminders.** New Helm7 cron `vendor-reminders` calls `/api/cron/vendor-reminders` daily. Emails go through ThreadCamp (see 2026-12-16); until it is configured the cron records reminders and says mail is off.
 - **Pro plan.** $39 a month for unlimited vendors and up to 200 reviews a month, with the kit's features included. Live Stripe price set on Helm7; the billing page shows Pro and the kit.
 - **Database.** Migration `20261210120000_vendor_files.sql` (applied): `vendors`, `vendor_documents`, `vendor_reminders`, `review_requests`, the private `vendor-docs` bucket. Members cannot insert vendors or documents directly or rewrite a review, so plan limits hold.
 - **Tests.** `test/review.test.mts` (dates, quote checking, output validation, reminders, formatting), `test/llm.test.mts` (provider choice, error mapping, PDF input) and `test/sql/vendor-files.test.sql` (RLS), all in `npm test`.

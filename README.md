@@ -73,8 +73,8 @@ text (`verify.ts`) and computes deadlines in code (`deadlines.ts`). Checklists i
 pages. The model client is `lib/ai/llm.ts`: the Claude API when `ANTHROPIC_API_KEY`
 is set, otherwise `OPENROUTER_API_KEY`; force one with `MODELCHARTER_AI_PROVIDER`.
 Limits live in `LIMITS` (`lib/site.ts`). The daily cron `/api/cron/vendor-reminders`
-emails reminders through OpenHelm Mail when `OPENHELM_API_KEY` and
-`OPENHELM_MAIL_INBOX_ID` are set. Plan: `docs/vendor_file_plan.md`.
+emails reminders through ThreadCamp when `THREADCAMP_API_KEY` and
+`THREADCAMP_FROM_EMAIL` are set. Plan: `docs/vendor_file_plan.md`.
 
 ## Data
 
