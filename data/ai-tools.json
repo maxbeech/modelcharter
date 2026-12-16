@@ -357,15 +357,15 @@
       "category": "search",
       "homepage_url": "https://www.perplexity.ai/",
       "privacy_url": "https://www.perplexity.ai/hub/legal/privacy-policy",
-      "dpa_url": null,
+      "dpa_url": "https://www.perplexity.ai/hub/legal/dpa",
       "trust_url": "https://www.perplexity.ai/enterprise/security",
       "subprocessors_url": null,
       "trains_on_personal_data": "opt-out",
       "trains_on_personal_data_note": "On consumer/free/Pro accounts an 'AI data retention' setting is on by default and can be used to improve models; logged-in users can opt out in Settings > Account, but logged-out users cannot.",
       "trains_on_business_data": "no",
-      "trains_on_business_data_note": "Perplexity Enterprise Pro and the Sonar API operate under Zero Data Retention and state customer/enterprise data is never used to train models.",
+      "trains_on_business_data_note": "Under Perplexity's API Terms, customer content is not used to train generative AI models. Zero Data Retention is available only to eligible customers under a written agreement, not as a default on every product.",
       "training_optout": "yes",
-      "retention": "Consumer: data retained unless 'AI data retention' is disabled; Enterprise Pro offers configurable retention and a Zero Data Retention mode; Sonar API retains no request data.",
+      "retention": "Consumer: data retained unless 'AI data retention' is disabled. Zero Data Retention is available to eligible customers through an account-level setting under a written agreement; the Embeddings API applies it by default. Sonar API retention is not stated on Perplexity's security page.",
       "soc2": "yes",
       "iso27001": null,
       "iso42001": null,
@@ -377,7 +377,11 @@
       "notable_risk": "On consumer plans data is used to improve models unless you turn off the default-on 'AI data retention' toggle, and reporting alleges Perplexity shared conversational data with ad/tracking platforms (incl. in Incognito).",
       "sources": [
         {
-          "claim": "Sonar API / Enterprise: Perplexity does not use customer data to train models and maintains Zero Data Retention; SOC 2 Type II attested.",
+          "claim": "Under the API Terms of Service, Perplexity does not use Customer Content to train generative AI models; Zero Data Retention is available only to eligible customers under a written agreement; SOC 2 Type II is listed as a current certification.",
+          "url": "https://docs.perplexity.ai/docs/resources/privacy-security"
+        },
+        {
+          "claim": "Perplexity processes personal data under its Data Processing Addendum, linked at perplexity.ai/hub/legal/dpa.",
           "url": "https://docs.perplexity.ai/docs/resources/privacy-security"
         },
         {
@@ -1715,7 +1719,7 @@
       "trains_on_business_data": "no",
       "trains_on_business_data_note": "Standard and Enterprise: Google does not use your data to train its models without your permission, and prompts and responses are handled statelessly (not stored).",
       "training_optout": "yes",
-      "retention": "Standard and Enterprise: stateless, prompts and responses are not stored in Google Cloud. Individuals: disconnected copies retained up to 18 months.",
+      "retention": "Standard and Enterprise: stateless, prompts and responses are not stored in Google Cloud unless an admin configures storage to a Cloud Logging bucket. Individuals: disconnected copies retained up to 18 months.",
       "soc2": "yes",
       "iso27001": "yes",
       "iso42001": null,
@@ -1727,7 +1731,7 @@
       "notable_risk": "On Standard and Enterprise, Gemini Code Assist is not trained on without permission, is stateless, and carries SOC 1/2/3 and ISO 27001 with VPC Service Controls. The free Individual tier is different: code and prompts are collected to improve Google products with human review and up to 18-month retention.",
       "sources": [
         {
-          "claim": "Tier-based training, stateless handling, SOC and ISO",
+          "claim": "Standard and Enterprise: Google does not train on your data without permission; stateless unless an admin enables storage to a Cloud Logging bucket; SOC 1, SOC 2, SOC 3, ISO 27001, 27017, 27018 and 27701.",
           "url": "https://docs.cloud.google.com/gemini/docs/codeassist/security-privacy-compliance"
         },
         {

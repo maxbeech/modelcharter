@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16: refresh of three low-ranking tool pages
+
+Why: the weekly content pass scored three tool pages as REFRESH (positions 9 to 24 with impressions in the 90-day window). Each was re-checked against the vendor's own page before any change.
+
+- **Perplexity** (`/tools/perplexity/gdpr`, `data/ai-tools.json`). Adds the DPA link (`perplexity.ai/hub/legal/dpa`), which the vendor's security page names and the profile lacked. Zero Data Retention is now stated as limited to eligible customers under a written agreement, not as a fact for Sonar API or Enterprise Pro. The security page does not cover those products, so the Sonar retention claim is removed.
+- **Gemini Code Assist** (`/tools/gemini-code-assist/training`). Retention now notes that Standard and Enterprise prompts are stored only if an admin configures storage to a Cloud Logging bucket, as the vendor's security page says.
+- **Notion AI** (`/tools/notion-ai`). Re-checked and unchanged: the vendor's security page matches the stored facts, so no edit was made.
+- **Tests.** `npm test`, `npm run lint` and `npm run build` pass.
+
 ## 2026-12-11: internal links, search titles and keyword corrections
 
 Why: almost all impressions are on the directory pages (tool profiles, the five answers per tool, compare pairs, hubs, glossary) and they linked to two fixed guides, while 38 of the 64 guides had no category and so showed the same three "related" posts. Search Console (90 days) also shows many answer pages at positions 5 to 9 with about 1,000 impressions and almost no clicks, so the title is the lever there.
