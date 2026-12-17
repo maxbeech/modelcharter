@@ -2,8 +2,9 @@ import Link from "next/link";
 import { TOOLS } from "@/lib/ai-tools";
 import { scoreTool } from "@/lib/risk";
 import { FRAMEWORKS } from "@/lib/frameworks";
-import { Section, Eyebrow, RiskPill, btn } from "@/components/ui";
+import { Section, Eyebrow, RiskPill } from "@/components/ui";
 import { KIT } from "@/lib/site";
+import { GeneratorLink } from "@/components/GeneratorLink";
 
 const sampleTools = ["chatgpt", "claude", "github-copilot", "otter-ai", "midjourney", "notion-ai"]
   .map((s) => TOOLS.find((t) => t.slug === s))
@@ -151,7 +152,7 @@ export function FaqAndCta() {
       <div className="mt-16 overflow-hidden rounded-[1.5rem] bg-brand-800 px-8 py-12 text-center sm:px-12">
         <h3 className="font-display text-2xl font-semibold text-white sm:text-3xl">Get your AI usage policy today.</h3>
         <p className="mx-auto mt-3 max-w-lg text-brand-100">Free, no signup. Then see which of your tools are safe to use, and bring the whole team along.</p>
-        <Link href="/ai-usage-policy-generator" className="mt-7 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-brand-800 transition-colors hover:bg-brand-50">Start now</Link>
+        <GeneratorLink entry="home_final" href="/ai-usage-policy-generator" className="mt-7 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-brand-800 transition-colors hover:bg-brand-50">Start now</GeneratorLink>
       </div>
     </Section>
   );

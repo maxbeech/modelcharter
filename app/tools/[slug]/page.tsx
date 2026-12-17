@@ -10,6 +10,7 @@ import { RiskGauge } from "@/components/marketing";
 import { HUBS } from "@/lib/registry-frameworks";
 import { pageMeta, faqLd, breadcrumbLd, softwareAppLd } from "@/lib/seo";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { GeneratorLink } from "@/components/GeneratorLink";
 import { guidesForTool } from "@/lib/related";
 import { popularComparePairs } from "@/lib/compare";
 
@@ -130,7 +131,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="rounded-2xl bg-brand-800 p-5 text-white">
               <h3 className="font-semibold">Make {t.name} an approved tool</h3>
               <p className="mt-1 text-sm text-brand-100">Generate a free AI usage policy that lists your approved tools and data rules.</p>
-              <Link href="/ai-usage-policy-generator" className="mt-3 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">Generate a policy →</Link>
+              <GeneratorLink entry="tool_page" href="/ai-usage-policy-generator" className="mt-3 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50">Generate a policy →</GeneratorLink>
             </div>
           </aside>
         </div>

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-17: generator funnel events
+
+Why: the free generator had no record of where visitors came from or how far they got, so the drop from visit to generator could not be split by entry point.
+
+- **`generator_cta_click`** with `entry`: `home_hero` (homepage hero), `home_final` (final homepage CTA) or `tool_page` (tool-page "Generate a policy" link). Sent by `components/GeneratorLink.tsx`, a client island that keeps each link's href and classes.
+- **`generator_form_start`** with `surface`: first form interaction on the generator in a page view.
+- **`policy_preview_shown`** with `surface`: the live preview rendered.
+- `surface` is `public` or `dashboard`. The `entry` and `surface` event dimensions are registered on GA4 so they can be reported.
+- No copy or layout changed. No free text, email or id is sent.
+- **Tests.** `test/generator-funnel.test.mts` (in `npm test`) checks the names, the entry guard, the queued dataLayer event, and each CTA's entry code.
+
 ## 2026-12-16: refresh of three low-ranking tool pages
 
 Why: the weekly content pass scored three tool pages as REFRESH (positions 9 to 24 with impressions in the 90-day window). Each was re-checked against the vendor's own page before any change.

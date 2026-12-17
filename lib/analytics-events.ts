@@ -37,7 +37,34 @@ export const analyticsEvents = {
   vendorCreateFailed: "vendor_create_failed",
   documentReviewed: "document_reviewed",
   documentReviewFailed: "document_review_failed",
+  /** A click on a link that opens the free policy generator. Param `entry` says where. */
+  generatorCtaClick: "generator_cta_click",
+  /** First interaction with the generator's form in a page view. Param `surface`. */
+  generatorFormStart: "generator_form_start",
+  /** The live policy preview has rendered. Param `surface`. */
+  policyPreviewShown: "policy_preview_shown",
 } as const;
+
+/**
+ * Where a visitor clicked into the free generator. Short codes only: the
+ * `entry` param of `generator_cta_click` is one of these, never free text.
+ */
+export const GENERATOR_ENTRIES = ["home_hero", "home_final", "tool_page"] as const;
+export type GeneratorEntry = (typeof GENERATOR_ENTRIES)[number];
+
+/** Which generator a form or preview event came from: the public page or the signed-in dashboard. */
+export const GENERATOR_SURFACES = ["public", "dashboard"] as const;
+export type GeneratorSurface = (typeof GENERATOR_SURFACES)[number];
+
+/** Accept only a known entry code; anything else is refused rather than sent. */
+export function generatorEntry(value: unknown): GeneratorEntry | null {
+  return (GENERATOR_ENTRIES as readonly unknown[]).includes(value) ? (value as GeneratorEntry) : null;
+}
+
+/** Surface for a generator event: `dashboard` when a save action is wired, else `public`. */
+export function generatorSurface(hasSaveAction: boolean): GeneratorSurface {
+  return hasSaveAction ? "dashboard" : "public";
+}
 
 export type AnalyticsEventName = (typeof analyticsEvents)[keyof typeof analyticsEvents];
 

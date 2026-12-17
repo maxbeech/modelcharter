@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { generatePolicy, policyToMarkdown, POLICY_PRESETS, isPresetId, type PolicyInput, type PresetId, type SavedAnswers, type Stance } from "@/lib/policy";
-import { analyticsEvents, captureJourneyFailure, identifyAnonymousVisitor, reportAction, trackEvent, trackFailure, type ActionResult } from "@/lib/analytics-events";
+import { analyticsEvents, captureJourneyFailure, generatorSurface, identifyAnonymousVisitor, reportAction, trackEvent, trackFailure, type ActionResult } from "@/lib/analytics-events";
 
 const INDUSTRIES = ["General business", "Software / SaaS", "Healthcare", "Finance", "Legal", "Education", "Marketing / agency", "E-commerce / retail", "Government / public sector", "Non-profit"];
 const REGS = ["EU AI Act", "GDPR", "HIPAA", "SOC 2", "ISO 42001"];
@@ -73,6 +73,15 @@ export function PolicyGenerator({ today: todayProp, toolNames, baaToolNames = []
   const [approvedTools, setApprovedTools] = useState<string[]>(approvedFromRegister ?? []);
   const [saved, setSaved] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  // Generator stage events, one per page view: the first form interaction and the first render of the preview.
+  const surface = generatorSurface(Boolean(saveAction));
+  const formStarted = useRef(false);
+  function noteFormStart() {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackEvent(analyticsEvents.generatorFormStart, { surface });
+  }
+  useEffect(() => { trackEvent(analyticsEvents.policyPreviewShown, { surface }); }, [surface]);
   const hipaaOn = regulations.includes("HIPAA");
   const baaSet = useMemo(() => new Set(baaToolNames), [baaToolNames]);
 
@@ -123,7 +132,7 @@ export function PolicyGenerator({ today: todayProp, toolNames, baaToolNames = []
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_1fr]">
       {/* Form */}
-      <form className="space-y-5 print:hidden" onSubmit={(e) => e.preventDefault()}>
+      <form className="space-y-5 print:hidden" onSubmit={(e) => e.preventDefault()} onChangeCapture={noteFormStart} onClickCapture={noteFormStart}>
         {preset === "healthcare" && !initial?.industry && (
           <p className="rounded-xl bg-brand-50 px-3.5 py-3 text-sm text-brand-900 ring-1 ring-inset ring-brand-100">
             <span className="font-semibold">Healthcare preset on.</span> Strict, HIPAA rules and a patient-data section. Change anything below.

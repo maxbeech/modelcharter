@@ -8,6 +8,7 @@ import { AppFrame } from "@/components/marketing";
 import { SignalConsole, type ConsoleStatus } from "@/components/console";
 import { PolicyDocMock, DirectoryMock, AttestMock, FeatureRow } from "@/components/mockups";
 import { SampleReviewCard } from "@/components/review/SampleReview";
+import { GeneratorLink } from "@/components/GeneratorLink";
 
 // ── Real data feeding the illustrations (single source of truth) ────────────
 const bandToStatus = (b: Band): ConsoleStatus => (b === "Low" ? "approved" : b === "High" ? "restricted" : "review");
@@ -42,7 +43,7 @@ export function Hero() {
               compliance hire required.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/ai-usage-policy-generator?preset=healthcare" className={btn("primary", "lg")}>Write your free HIPAA AI policy</Link>
+              <GeneratorLink entry="home_hero" href="/ai-usage-policy-generator?preset=healthcare" className={btn("primary", "lg")}>Write your free HIPAA AI policy</GeneratorLink>
               <Link href={KIT.href} className={btn("secondary", "lg")}>See the HIPAA AI Kit</Link>
             </div>
             <p className="mt-5 text-sm text-ink-faint">No signup, no card. BAA status for {TOOLS.length} AI tools, from the vendors&apos; own terms.</p>
