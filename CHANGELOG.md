@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22: ISO 27001 guide
+
+Why: the blog post "ISO 27001 and AI Tools: What the Certificate Covers and What It Does Not" was committed to `main`, but Helm7 deploys production from `master`, so it was never published.
+
+- New guide `iso-27001-ai-tools` in `lib/posts.ts`, listed in the regulation related-links cluster (`lib/related.ts`).
+- Search title override in `lib/seo-overrides.ts` (the on-page title is over the 60-character budget).
+- **Tests.** `npm test` passes, including `related-links` (cluster membership, related guides, title budget).
+
 ## 2026-12-17: generator funnel events
 
 Why: the free generator had no record of where visitors came from or how far they got, so the drop from visit to generator could not be split by entry point.

@@ -26,6 +26,10 @@ export const POST_SEO: Record<string, PostSeo> = {
     description:
       "What the GitHub Copilot Trust Center tells a business: training on your code, prompt retention, SOC 2 and ISO 27001, and the gaps to check before approval.",
   },
+  // The on-page title is 73 characters; the search title must fit the 60-character budget.
+  "iso-27001-ai-tools": {
+    titles: ["ISO 27001 and AI Tools: What the Certificate Covers", "ISO 27001 for AI Tools Explained"],
+  },
   // "chatgpt for work" 1,600 a month (480 now, after a summer spike).
   "chatgpt-for-work": {
     titles: ["ChatGPT for Work: Safe Use and Team Rules", "ChatGPT for Work: Safe Use Rules"],

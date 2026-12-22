@@ -89,6 +89,7 @@ export const CLUSTERS: Record<string, Cluster> = {
       "eu-ai-act-risk-categories-explained",
       "eu-ai-act-august-2026-deadline",
       "iso-42001-guide",
+      "iso-27001-ai-tools",
       "soc-2-ai-guide",
       "nist-ai-risk-management-framework",
       "responsible-ai-guide",
