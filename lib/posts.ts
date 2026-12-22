@@ -3300,6 +3300,12 @@ const POST_IMAGES: Record<string, PostImage> = {
     author: "Christina Morillo",
     authorUrl: "https://www.pexels.com/@divinetechygirl",
   },
+  "github-copilot-trust-center-guide": {
+    src: "https://images.pexels.com/photos/1181207/pexels-photo-1181207.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    alt: "Professional using a laptop computer representing GitHub Copilot trust and privacy review",
+    author: "Christina Morillo",
+    authorUrl: "https://www.pexels.com/@divinetechygirl",
+  },
   "ai-governance-tools-guide": {
     src: "https://images.pexels.com/photos/5223887/pexels-photo-5223887.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
     alt: "Technology platform and software tools for AI governance management",
