@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-26: staff sign-off and risk assessment journey events
+
+Why: the "User journeys" table listed eight staff and risk steps that the code never sent to GA. Those funnels showed no measurement, and a stalled sign-off looked the same as a visitor who left.
+
+- **Staff sign-off.** `attestation_opened` when a valid link is opened; `attestation_open_failed` with `not_configured` or `not_found`; `attestation_signed` when the acknowledgement is recorded; `attestation_submit_failed` with a reason code otherwise. The sign-off form is now `components/AttestForm.tsx`, a client component that submits through `reportAction`, and `actionSign` returns a result instead of nothing. The markup is unchanged. Submitting the form now needs JavaScript (the old form posted straight to the server action).
+- **Risk assessment.** `risk_assessment_viewed` when the tool mounts; `risk_assessment_exported` (`format: csv`) on a successful CSV download; `risk_assessment_export_failed` (`export_failed`) when the export throws.
+- **Error boundaries.** `components/JourneyErrorBoundary.tsx` wraps the sign-off form and the risk tool. A render error is captured to Sentry, tagged with the failed event name, and sends that step's `*_failed` event with reason `render_error`. The user sees a reload prompt instead of a blank section.
+- **Shared helpers.** `components/JourneyMark.tsx` sends one event from a server page on mount (success, or failure with a reason).
+- **Privacy.** No name, email, token or free text is sent. The sign-off stays keyed by the unguessable link token, so no user ref is involved.
+- **Not changed.** No consent control ships, so the user properties (`oh_user_ref`, `oh_plan`, `oh_is_test`) are still not sent to GA. Events without user properties keep their existing behaviour.
+- **Tests.** `test/journey-steps.test.mts` (in `npm test`) checks the names, the `reportAction` outcomes for sign-off, the risk export events, the error boundary's capture and event, and the wiring of each page and component.
+
 ## 2026-12-22: ISO 27001 guide
 
 Why: the blog post "ISO 27001 and AI Tools: What the Certificate Covers and What It Does Not" was committed to `main`, but Helm7 deploys production from `master`, so it was never published.

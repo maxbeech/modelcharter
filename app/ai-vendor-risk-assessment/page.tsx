@@ -4,6 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/ui";
 import { PageHero, FaqSection } from "@/components/page";
 import { RiskAssessment } from "@/components/RiskAssessment";
+import { JourneyErrorBoundary } from "@/components/JourneyErrorBoundary";
+import { analyticsEvents } from "@/lib/analytics-events";
 import { pageMeta, softwareAppLd, breadcrumbLd, faqLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -32,7 +34,9 @@ export default function Page() {
         intro="Answer one question, is this AI tool safe for the data we would put into it, in under a minute. Pick a tool and your data types for an explainable verdict you can export for your records."
       />
       <Section className="py-10 sm:py-14">
-        <RiskAssessment tools={TOOLS} />
+        <JourneyErrorBoundary failedEvent={analyticsEvents.riskAssessmentFailed}>
+          <RiskAssessment tools={TOOLS} />
+        </JourneyErrorBoundary>
       </Section>
       <FaqSection title="About this tool" faqs={FAQS} columns={3} />
     </>

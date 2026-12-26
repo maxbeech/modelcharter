@@ -36,7 +36,10 @@ cookie is set (`lib/analytics-consent.ts`); no consent control ships yet, so non
 Generator funnel events are `generator_cta_click` (param `entry`: `home_hero`, `home_final` or `tool_page`), `generator_form_start` and `policy_preview_shown` (param `surface`), sent from `components/GeneratorLink.tsx` and `components/PolicyGenerator.tsx`.
 `oh_is_test` comes only from Supabase `app_metadata.is_test`. A thrown journey action, including a sign-in or sign-up request (`guardJourneyRequest`), is captured to Sentry. To check a change, open GA DebugView on a build with the id set and walk
 sign up, triage a tool, save a policy, create an attestation link and upgrade; each step should show
-its event and no `*_failed` sibling.
+its event and no `*_failed` sibling. Staff sign-off (`attestation_opened`, `attestation_signed`) and the
+risk assessment (`risk_assessment_viewed`, `risk_assessment_exported`) send their events too; the
+sign-off form and risk tool sit behind `components/JourneyErrorBoundary.tsx`, so a render failure is
+captured to Sentry and counted as its `*_failed` event.
 
 ## Stack
 
