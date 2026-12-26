@@ -62,11 +62,20 @@ function isSensitiveKey(key: string, opts: Options): boolean {
   return PII_KEY_PARTS.some((s) => k.includes(s)) || PII_KEY_EXACT.test(key);
 }
 
-/** Drop the query string and fragment from a URL or URL-ish string. */
+/**
+ * The attestation sign-off link carries its token in the PATH (`/attest/<token>`). That token is a bearer
+ * credential for signing, so it is redacted wherever a URL or string is reported, not only in the query.
+ */
+const ATTEST_PATH_RE = /\/attest\/[^/\s?#"'<>\\]{1,200}/g;
+export function redactAttestPath(input: string): string {
+  return input.replace(ATTEST_PATH_RE, `/attest/${REDACTED}`);
+}
+
+/** Drop the query string and fragment from a URL or URL-ish string, and redact an attestation token in the path. */
 export function stripQuery(url: string): string {
   const cut = url.length > MAX_STRING ? url.slice(0, MAX_STRING) : url;
   const i = cut.search(/[?#]/);
-  return i === -1 ? cut : cut.slice(0, i);
+  return redactAttestPath(i === -1 ? cut : cut.slice(0, i));
 }
 
 /** Scrub secrets (and, unless keepPersonal, personal data) from free text. */
@@ -297,7 +306,7 @@ export function scrubString(input: string, ..._ignored: unknown[]): string {
   const core = scrubStringCore as (s: string) => string;
   // Cut first, then the repo's own scrubber (its output shapes are unchanged), then the open-ended
   // passes for whatever its bounded patterns missed, then swallow any tail left glued to a marker.
-  return hardenPost(hardenPre(core(hardenWindow(input))));
+  return hardenPost(hardenPre(core(redactAttestPath(hardenWindow(input)))));
 }
 
 // Key names that carry secrets whatever the repo-specific table above says.

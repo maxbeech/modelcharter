@@ -141,4 +141,12 @@ ok(/captureJourneyFailure\(error, this\.props\.failedEvent\)/.test(boundarySourc
 ok(/if \(reason\) trackFailure\(event, reason\);/.test(markSource) && /else trackEvent\(event\);/.test(markSource),
   "JourneyMark sends the failure with its reason, or the success event when no reason is given");
 
+// -- the attestation token is a bearer credential in the path: never reported --------
+const { stripQuery, scrubString } = await import("../lib/scrub.ts");
+const ATTEST_TOKEN = "c0ffee-attest-token-9f8e7d";
+eq(stripQuery(`https://www.modelcharter.com/attest/${ATTEST_TOKEN}?utm=x`), "https://www.modelcharter.com/attest/[redacted]",
+  "a sign-off link's token is cut from a reported URL");
+ok(!scrubString(`POST /attest/${ATTEST_TOKEN} failed`).includes(ATTEST_TOKEN), "the sign-off token is redacted from reported free text");
+eq(stripQuery("https://www.modelcharter.com/tools/asana-ai?x=1"), "https://www.modelcharter.com/tools/asana-ai", "other paths keep their route");
+
 done("journey-steps");
