@@ -3321,6 +3321,12 @@ const POST_IMAGES: Record<string, PostImage> = {
     author: "qmicertification design",
     authorUrl: "https://www.pexels.com/@qmicertification-design-243125480",
   },
+  "iso-27001-ai-tools": {
+    src: "https://images.pexels.com/photos/12324202/pexels-photo-12324202.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    alt: "ISO certification standards representing ISO 27001 security certification for AI tools",
+    author: "qmicertification design",
+    authorUrl: "https://www.pexels.com/@qmicertification-design-243125480",
+  },
   "responsible-ai-guide": {
     src: "https://images.pexels.com/photos/8276364/pexels-photo-8276364.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
     alt: "Handshake representing trust and cooperation in responsible AI practices",
