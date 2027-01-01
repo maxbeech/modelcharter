@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { generatePolicy, policyToMarkdown, POLICY_PRESETS, isPresetId, type PolicyInput, type PresetId, type SavedAnswers, type Stance } from "@/lib/policy";
 import { analyticsEvents, identifyAnonymousVisitor, reportAction, trackEvent, trackFailure, type ActionResult } from "@/lib/analytics-events";
@@ -53,6 +53,7 @@ export function PolicyGeneratorFromUrl(props: Omit<PolicyGeneratorProps, "preset
 }
 
 export function PolicyGenerator({ today: todayProp, toolNames, baaToolNames = [], saveAction, preset = null, initial, approvedFromRegister, prohibitedFromRegister = [], defaultCompanyName = "" }: PolicyGeneratorProps) {
+  const freeUseSent = useRef(false);
   const start: SavedAnswers | null = initial && Object.keys(initial).length ? initial : preset ? { ...POLICY_PRESETS[preset], regulations: [...POLICY_PRESETS[preset].regulations] } : null;
   // The server's date while hydrating (no mismatch), then the browser's real
   // date, so a long-cached page still dates the policy correctly.
@@ -113,7 +114,12 @@ export function PolicyGenerator({ today: todayProp, toolNames, baaToolNames = []
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_1fr]">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,380px)_1fr]" onClickCapture={(event) => {
+      if (!freeUseSent.current && event.nativeEvent.isTrusted) {
+        freeUseSent.current = true;
+        trackEvent(analyticsEvents.freeUser);
+      }
+    }}>
       {/* Form */}
       <form className="space-y-5 print:hidden" onSubmit={(e) => e.preventDefault()}>
         {preset === "healthcare" && !initial?.industry && (

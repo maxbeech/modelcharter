@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { AiTool } from "@/lib/ai-tools";
 import { assessRisk, DATA_TYPES, type DataType } from "@/lib/risk-assessment";
 import { toCsv } from "@/lib/csv";
+import { analyticsEvents, captureJourneyFailure, trackEvent, trackFailure } from "@/lib/analytics-events";
 
 // Free AI vendor risk assessment: pick a tool and the data you'd put into it,
 // get an explainable approve / conditional / reject verdict you can export.
@@ -24,32 +25,50 @@ export function RiskAssessment({ tools }: { tools: AiTool[] }) {
 
   const tool = sorted.find((t) => t.slug === slug) ?? sorted[0];
   const result = tool ? assessRisk(tool, types) : null;
+  const viewed = useRef(false);
+  const freeUseSent = useRef(false);
+  useEffect(() => {
+    if (!result || viewed.current) return;
+    viewed.current = true;
+    trackEvent(analyticsEvents.riskAssessmentViewed);
+  }, [result]);
 
   const toggle = (t: DataType) => setTypes((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
 
   function exportCsv() {
     if (!tool || !result) return;
-    const rows: (string | number)[][] = [
-      ["Tool", tool.name],
-      ["Vendor", tool.vendor],
-      ["Data types", types.join("; ")],
-      ["Verdict", result.verdict],
-      ["Risk score (0-100, lower is safer)", result.score],
-      ["Band", result.band],
-      ...result.reasons.map((r) => [r.level.toUpperCase(), r.text]),
-    ];
-    const csv = toCsv(["Field", "Value"], rows);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `risk-assessment-${tool.slug}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const rows: (string | number)[][] = [
+        ["Tool", tool.name],
+        ["Vendor", tool.vendor],
+        ["Data types", types.join("; ")],
+        ["Verdict", result.verdict],
+        ["Risk score (0-100, lower is safer)", result.score],
+        ["Band", result.band],
+        ...result.reasons.map((r) => [r.level.toUpperCase(), r.text]),
+      ];
+      const csv = toCsv(["Field", "Value"], rows);
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `risk-assessment-${tool.slug}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      trackEvent(analyticsEvents.riskAssessmentExported);
+    } catch (error) {
+      captureJourneyFailure(error, analyticsEvents.riskAssessmentExportFailed);
+      trackFailure(analyticsEvents.riskAssessmentExportFailed, "export_failed");
+    }
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr]" onClickCapture={(event) => {
+      if (!freeUseSent.current && event.nativeEvent.isTrusted) {
+        freeUseSent.current = true;
+        trackEvent(analyticsEvents.freeUser);
+      }
+    }}>
       <div className="space-y-6">
         <div>
           <label htmlFor="tool" className="text-sm font-semibold text-ink">AI tool</label>

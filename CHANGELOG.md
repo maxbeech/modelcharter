@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01: Journey measurement coverage
+
+- Add free-use, risk-assessment and staff-attestation journey events, including Sentry capture and handled failure events for stalled submissions and exports.
+- Gate the shared active-return-v1 browser tracker on the existing `oh_analytics_consent=granted` cookie.
+- Register the user and active-return dimensions in the ModelCharter GA4 property and disable automatic history, form, search and outbound measurement so the app owns page views.
+- Add regression coverage for the new journey events and the consent-aware return boundary.
+
 ## 2026-12-04: Blog author attribution
 
 - BlogPosting author organizations now link to the About page, making the visible team byline resolvable in structured data.

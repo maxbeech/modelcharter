@@ -63,6 +63,11 @@ for (const name of Object.values(analyticsEvents)) {
 eq(failureReason("invalid_credentials"), "invalid_credentials", "a code passes through");
 eq(failureReason("Wrong password for a@b.com"), "unknown", "free text becomes unknown");
 eq(failureReason(undefined), "unknown", "a missing reason becomes unknown");
+eq(analyticsEvents.freeUser, "free_user", "first free use has a stable journey event");
+eq(analyticsEvents.riskAssessmentViewed, "risk_assessment_viewed", "risk verdict view has a stable journey event");
+eq(analyticsEvents.riskAssessmentExported, "risk_assessment_exported", "risk CSV export has a stable journey event");
+eq(analyticsEvents.attestationOpened, "attestation_opened", "opening a staff policy has a stable journey event");
+eq(analyticsEvents.attestationSigned, "attestation_signed", "recording an acknowledgement has a stable journey event");
 
 // -- payloads ---------------------------------------------------------------------
 eq(beginCheckoutParams("team"), {
